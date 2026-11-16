@@ -147,7 +147,7 @@ export default function Navbar() {
           <Link href="/" onClick={close}>
             <img src="/images/logo-viola.png" alt="Future Frames" className="h-10 w-auto" />
           </Link>
-          <button onClick={close}
+          <button onClick={close} aria-label="Chiudi menu"
             className="flex h-10 w-10 items-center justify-center rounded-full border border-violet-500/30 bg-violet-900/20 transition hover:bg-violet-900/40">
             <i className="fa-solid fa-xmark text-white text-sm" />
           </button>
@@ -188,11 +188,11 @@ export default function Navbar() {
             </span>
           </div>
           <div className="flex items-center gap-3">
-            <a href="https://www.instagram.com/futureframes" target="_blank" rel="noopener noreferrer"
+            <a href="https://www.instagram.com/futureframes" target="_blank" rel="noopener noreferrer" aria-label="Instagram di Future Frames"
               className="flex h-9 w-9 items-center justify-center rounded-full border border-violet-500/25 bg-violet-900/15 text-zinc-400 transition hover:text-violet-300 hover:border-violet-400/40">
               <i className="fa-brands fa-instagram text-sm" />
             </a>
-            <a href="https://www.vimeo.com" target="_blank" rel="noopener noreferrer"
+            <a href="https://www.vimeo.com" target="_blank" rel="noopener noreferrer" aria-label="Vimeo di Future Frames"
               className="flex h-9 w-9 items-center justify-center rounded-full border border-violet-500/25 bg-violet-900/15 text-zinc-400 transition hover:text-violet-300 hover:border-violet-400/40">
               <i className="fa-brands fa-vimeo-v text-sm" />
             </a>
