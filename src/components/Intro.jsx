@@ -7,6 +7,7 @@ import MappaConConsent from "./MappaConConsent";
 import { createSupabaseBrowser } from "@/lib/supabase-browser";
 import CinemaVideo from "./CinemaVideo";
 import ReviewsMarquee from "./ReviewsMarquee";
+import { homeReviews } from "@/lib/reviews";
 import TrustpilotReviewCollector from "./TrustpilotReviewCollector";
 
 const services = [
@@ -697,7 +698,7 @@ export default function Intro() {
                 </p>
               </div>
 
-              <ReviewsMarquee />
+              <ReviewsMarquee reviews={homeReviews} />
 
               {/* Widget Trustpilot */}
               <TrustpilotReviewCollector />

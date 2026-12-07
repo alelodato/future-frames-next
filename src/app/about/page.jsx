@@ -6,6 +6,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { createSupabaseBrowser } from "@/lib/supabase-browser";
 import MappaConConsent from "@/components/MappaConConsent";
+import ReviewsMarquee from "@/components/ReviewsMarquee";
+import TrustpilotReviewCollector from "@/components/TrustpilotReviewCollector";
+import { aboutReviews } from "@/lib/reviews";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -412,6 +415,22 @@ export default function About() {
             Parliamo del tuo progetto
           </Link>
         </FadeReveal>
+      </section>
+
+      {/* ── RECENSIONI ── */}
+      <section className="pb-24">
+        <div className="px-6 md:px-12 max-w-5xl mx-auto space-y-10">
+          <FadeReveal className="flex items-center gap-4">
+            <GlowLine className="flex-1" />
+            <span className="font-montserrat text-[0.55rem] uppercase tracking-[0.5em] text-indigo-400/70">Dicono di noi</span>
+          </FadeReveal>
+          <FadeReveal>
+            <ReviewsMarquee reviews={aboutReviews} />
+          </FadeReveal>
+          <FadeReveal>
+            <TrustpilotReviewCollector />
+          </FadeReveal>
+        </div>
       </section>
 
     </div>

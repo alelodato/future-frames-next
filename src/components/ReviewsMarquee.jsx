@@ -2,25 +2,6 @@
 
 const TRUSTPILOT_URL = "https://www.trustpilot.com/review/futureframes.it";
 
-// Recensioni reali da Trustpilot, copiate senza modifiche: sul sito se ne mostra solo l'inizio.
-const reviews = [
-  {
-    name: "Veronica",
-    detail: "Servizio Foto/Video Per Attivitá · Roma",
-    text: "Ho avuto il piacere di collaborare con Gloria per la realizzazione di contenuti video destinati ad un locale/club e l’esperienza è stata estremamente positiva. Ha dimostrato grande professionalità in ogni fase del lavoro: dall’organizzazione iniziale alle riprese, fino alla post-produzione. Il risultato finale è stato un video curato nei dettagli, coerente con l’identità del locale e capace di valorizzarne al meglio l’atmosfera e i punti di forza. Gloria è stata molto affidabile, precisa e con ottime competenze tecniche. La consiglio vivamente a chi cerca una videomaker competente e attenta alle esigenze del cliente.",
-  },
-  {
-    name: null,
-    detail: "La mia esperienza con Gloria",
-    text: "Ho avuto il piacere di collaborare con questa videomaker per diversi progetti e posso dire senza dubbio che è una vera professionista. 🎥 È estremamente creativa, precisa e sempre attenta ai dettagli. Riesce a capire subito le esigenze del cliente e a trasformarle in video efficaci, moderni e di grande impatto. La qualità delle riprese e del montaggio è sempre altissima, e le consegne sono puntuali. Un altro aspetto che apprezzo molto è la sua disponibilità e la facilità di comunicazione durante tutto il processo di lavoro: collaborare con lei è sempre semplice e produttivo. Consiglio assolutamente il suo lavoro a chiunque cerchi una videomaker affidabile, talentuosa e capace di valorizzare davvero ogni progetto. ⭐⭐⭐⭐⭐",
-  },
-  {
-    name: null,
-    detail: "Grazie a Gloria per l'aiuto e la...",
-    text: "Grazie a Gloria per l'aiuto e la professionalità che ha dimostrato sul campo! E' una persona veramente speciale e sempre disponibile!",
-  },
-];
-
 function ReviewCard({ review, hidden }) {
   return (
     <a
@@ -56,7 +37,7 @@ function ReviewCard({ review, hidden }) {
 }
 
 // Le schede scorrono in loop: la lista è ripetuta due volte e l'animazione sposta il nastro di metà larghezza.
-export default function ReviewsMarquee() {
+export default function ReviewsMarquee({ reviews }) {
   return (
     <div className="reviews-marquee relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
       <div className="reviews-marquee-track flex w-max gap-5 py-2">
