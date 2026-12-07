@@ -6,6 +6,8 @@ import PortfolioModal from "@/components/PortfolioModal";
 import MappaConConsent from "./MappaConConsent";
 import { createSupabaseBrowser } from "@/lib/supabase-browser";
 import CinemaVideo from "./CinemaVideo";
+import ReviewsMarquee from "./ReviewsMarquee";
+import TrustpilotReviewCollector from "./TrustpilotReviewCollector";
 
 const services = [
   {
@@ -668,6 +670,37 @@ export default function Intro() {
 
                 </div>
               </div>
+            </section>
+
+            {/* ── DICONO DI NOI ── */}
+            <section aria-label="Recensioni clienti" className="space-y-5" data-aos="fade-up">
+
+              {/* Separatore */}
+              <div className="flex items-center gap-4">
+                <div className="h-px flex-1 bg-gradient-to-r from-transparent via-violet-500/40 to-transparent" />
+                <div className="flex items-center gap-2">
+                  <i className="fa-solid fa-star text-violet-400 text-xs" />
+                  <span className="font-montserrat text-[0.65rem] uppercase tracking-[0.3em] text-violet-400">
+                    Recensioni
+                  </span>
+                </div>
+                <div className="h-px flex-1 bg-gradient-to-r from-transparent via-violet-500/40 to-transparent" />
+              </div>
+
+              {/* Intestazione */}
+              <div>
+                <h3 className="font-antonio text-xl md:text-2xl tracking-[0.15em] uppercase text-zinc-100">
+                  Dicono di noi
+                </h3>
+                <p className="mt-1 font-montserrat text-xs text-zinc-200">
+                  Le parole dei nostri clienti sono la nostra migliore presentazione.
+                </p>
+              </div>
+
+              <ReviewsMarquee />
+
+              {/* Widget Trustpilot */}
+              <TrustpilotReviewCollector />
             </section>
 
             {/* CONTATTI + MAPPA */}
