@@ -42,101 +42,92 @@ function CtaPreventivo() {
   );
 }
 
-// ─── SETTORI (secondo livello, a fisarmonica) ──────────────────
-function SectorList({ service, openId, setOpenId, setPreview }) {
+// ─── VOCE DI ACCORDION ─────────────────────────────────────────
+function AccordionItem({ id, index, title, open, onToggle, onPreview, children }) {
   return (
-    <div>
-      <p className="font-montserrat text-[0.6rem] uppercase tracking-[0.4em] text-violet-400/80 mb-3">
-        Settori
-      </p>
-      <ul className="border-t border-white/10">
-        {service.sectors.map((sec, i) => {
-          const open = openId === sec.id;
-          return (
-            <li key={sec.id} id={sec.id} className="scroll-mt-28 border-b border-white/10">
-              <button
-                type="button"
-                aria-expanded={open}
-                aria-controls={`${sec.id}-panel`}
-                onClick={() => setOpenId(open ? null : sec.id)}
-                onMouseEnter={() => setPreview(sec.id)}
-                onFocus={() => setPreview(sec.id)}
-                className="group flex w-full items-center gap-4 py-3.5 text-left"
-              >
-                <span className="font-montserrat text-[0.55rem] tracking-[0.3em] text-zinc-600 w-5">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className={`flex-1 font-antonio text-lg md:text-xl tracking-[0.06em] transition ${open ? "text-violet-300" : "text-zinc-100 group-hover:text-violet-200"}`}>
-                  {sec.name}
-                </span>
-                <i className={`fa-solid fa-plus text-[0.7rem] text-violet-400/70 transition-transform duration-300 ${open ? "rotate-45" : ""}`} />
-              </button>
-              <div
-                id={`${sec.id}-panel`}
-                className={`grid transition-all duration-300 ease-out ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
-              >
-                <div className="overflow-hidden">
-                  <p className="pb-4 pl-9 pr-6 font-montserrat text-sm leading-relaxed text-zinc-300">{sec.text}</p>
-                  {open && sec.media && (
-                    <div className="lg:hidden ml-9 mb-4 h-40 overflow-hidden rounded-xl border border-white/10">
-                      {sec.media.type === "video" ? (
-                        <video src={sec.media.src} autoPlay muted loop playsInline className="h-full w-full object-cover" />
-                      ) : (
-                        <img src={sec.media.src} alt={sec.media.alt} className="h-full w-full object-cover" loading="lazy" />
-                      )}
-                    </div>
-                  )}
-                </div>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
+    <li id={id} className="scroll-mt-28 border-b border-white/10">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={`${id}-panel`}
+        onClick={onToggle}
+        onMouseEnter={onPreview}
+        onFocus={onPreview}
+        className="group flex w-full items-center gap-4 py-3.5 text-left"
+      >
+        {index && (
+          <span className="font-montserrat text-[0.55rem] tracking-[0.3em] text-zinc-600 w-5">{index}</span>
+        )}
+        <span className={`flex-1 font-antonio text-lg md:text-xl tracking-[0.06em] transition ${open ? "text-violet-300" : "text-zinc-100 group-hover:text-violet-200"}`}>
+          {title}
+        </span>
+        <i className={`fa-solid fa-plus text-[0.7rem] text-violet-400/70 transition-transform duration-300 ${open ? "rotate-45" : ""}`} />
+      </button>
+      <div
+        id={`${id}-panel`}
+        className={`grid transition-all duration-300 ease-out ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+      >
+        <div className="overflow-hidden">
+          <div className={`pb-4 pr-6 ${index ? "pl-9" : ""}`}>{children}</div>
+        </div>
+      </div>
+    </li>
+  );
+}
+
+function PanelText({ children }) {
+  return <p className="font-montserrat text-sm leading-relaxed text-zinc-300">{children}</p>;
+}
+
+function PanelMedia({ media }) {
+  return (
+    <div className="lg:hidden mt-3 h-40 overflow-hidden rounded-xl border border-white/10">
+      {media.type === "video" ? (
+        <video src={media.src} autoPlay muted loop playsInline className="h-full w-full object-cover" />
+      ) : (
+        <img src={media.src} alt={media.alt} className="h-full w-full object-cover" loading="lazy" />
+      )}
     </div>
   );
 }
 
-// ─── ELENCO SEMPLICE (drone, siti web) ─────────────────────────
-function PlainList({ service }) {
+function PlainList({ list }) {
   return (
-    <div>
-      <p className="font-montserrat text-[0.6rem] uppercase tracking-[0.4em] text-violet-400/80 mb-3">
-        {service.listTitle}
-      </p>
-      <ul className="space-y-3">
-        {service.list.map((item) => (
-          <li key={item.name} className="flex gap-3 font-montserrat text-sm leading-relaxed text-zinc-300">
-            <i className="fa-solid fa-check mt-1 text-[0.65rem] text-violet-400" />
-            <span>
-              <span className="text-zinc-100 font-medium">{item.name}</span>
-              {item.text && <>: {item.text}</>}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul className="space-y-2.5">
+      {list.map((item) => (
+        <li key={item.name} className="flex gap-3 font-montserrat text-sm leading-relaxed text-zinc-300">
+          <i className="fa-solid fa-check mt-1 text-[0.65rem] text-violet-400" />
+          <span>
+            <span className="text-zinc-100 font-medium">{item.name}</span>
+            {item.text && <>: {item.text}</>}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function GroupLabel({ children }) {
+  return (
+    <p className="pt-6 pb-1 font-montserrat text-[0.6rem] uppercase tracking-[0.4em] text-violet-400/80">{children}</p>
   );
 }
 
 function Highlight({ highlight }) {
   return (
-    <div className="rounded-2xl border border-violet-500/30 bg-violet-950/30 p-5">
-      <div className="flex items-center gap-3 mb-3">
-        <i className="fa-solid fa-shield-check text-violet-300" />
-        <p className="font-antonio text-lg tracking-[0.06em] text-white">{highlight.title}</p>
-      </div>
-      <ul className="flex flex-wrap gap-2">
-        {highlight.items.map((it) => (
-          <li key={it} className="rounded-full border border-violet-400/30 px-3 py-1 font-montserrat text-[0.65rem] uppercase tracking-[0.12em] text-violet-200">
-            {it}
-          </li>
-        ))}
-      </ul>
+    <div className="flex flex-wrap items-center gap-2">
+      <i className="fa-solid fa-shield-check text-violet-300 text-sm" />
+      <span className="font-antonio text-base tracking-[0.06em] text-white mr-1">{highlight.title}</span>
+      {highlight.items.map((it) => (
+        <span key={it} className="rounded-full border border-violet-400/30 px-3 py-1 font-montserrat text-[0.6rem] uppercase tracking-[0.12em] text-violet-200">
+          {it}
+        </span>
+      ))}
     </div>
   );
 }
 
-// ─── SEZIONE SERVIZIO ──────────────────────────────────────────
+// ─── SEZIONE SERVIZIO: titolo, immagine, accordion ─────────────
 function ServiceSection({ service, openId, setOpenId }) {
   const [preview, setPreview] = useState(null);
   const sectors = service.sectors || [];
@@ -144,44 +135,70 @@ function ServiceSection({ service, openId, setOpenId }) {
   const active = sectors.find((s) => s.id === activeId);
   const media = active?.media || service.media;
   const mediaLabel = active ? active.name : service.label;
+  const toggle = (id) => setOpenId(openId === id ? null : id);
+  const introId = `${service.id}-servizio`;
+  const listId = `${service.id}-elenco`;
 
   return (
     <section id={service.id} aria-labelledby={`${service.id}-title`}
-      className="scroll-mt-20 px-5 md:px-8 lg:px-16 py-16 lg:py-24 max-w-7xl mx-auto">
-      <div className="grid gap-10 lg:grid-cols-2 lg:gap-16 items-start">
+      className="scroll-mt-20 px-5 md:px-8 lg:px-16 py-14 lg:py-24 max-w-7xl mx-auto">
+      <div className="grid gap-8 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-6 items-start">
 
-        {/* Testo */}
-        <div className="space-y-6 lg:order-1 order-2">
+        {/* Titolo */}
+        <header className="space-y-3 lg:col-start-1 lg:row-start-1">
           <div className="flex items-center gap-3">
             <span className="font-montserrat text-[0.55rem] uppercase tracking-[0.5em] text-zinc-600">{service.index}</span>
             <div className="h-px w-8 bg-gradient-to-r from-transparent via-violet-500/40 to-transparent" />
             <i className={`${service.icon} text-violet-400/70 text-xs`} />
           </div>
-          <div>
-            <h2 id={`${service.id}-title`} className="font-antonio text-5xl md:text-6xl text-white leading-none">{service.label}</h2>
-            <p className="mt-3 font-antonio text-2xl md:text-3xl text-violet-300 leading-tight">{service.subtitle}</p>
-          </div>
-          <div className="h-px w-32 bg-gradient-to-r from-transparent via-violet-500/40 to-transparent" />
-          <p className="font-montserrat text-sm md:text-base leading-relaxed text-zinc-200 max-w-xl">{service.intro}</p>
+          <h2 id={`${service.id}-title`} className="font-antonio text-5xl md:text-6xl text-white leading-none">{service.label}</h2>
+          <p className="font-antonio text-2xl md:text-3xl text-violet-300 leading-tight">{service.subtitle}</p>
+        </header>
 
-          {sectors.length > 0 && (
-            <div onMouseLeave={() => setPreview(null)}>
-              <SectorList service={service} openId={openId} setOpenId={setOpenId} setPreview={setPreview} />
-            </div>
-          )}
-          {service.list && <PlainList service={service} />}
-          {service.highlight && <Highlight highlight={service.highlight} />}
-
-          <CtaPreventivo />
-        </div>
-
-        {/* Media */}
-        <div className="lg:order-2 order-1 lg:sticky lg:top-28">
-          <div className="relative w-full overflow-hidden rounded-3xl border border-white/8 shadow-[0_40px_120px_rgba(0,0,0,0.9)] h-[260px] md:h-[380px] lg:h-[70vh] lg:max-h-[620px]">
+        {/* Immagine */}
+        <div className="lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-28">
+          <div className="relative w-full overflow-hidden rounded-3xl border border-white/8 shadow-[0_40px_120px_rgba(0,0,0,0.9)] h-[240px] md:h-[380px] lg:h-[70vh] lg:max-h-[620px]">
             <div className="pointer-events-none absolute inset-0 z-10 rounded-3xl"
               style={{ background: "radial-gradient(ellipse at 60% 40%, rgba(139,92,246,0.12) 0%, transparent 70%)" }} />
             <ServiceMedia media={media} label={mediaLabel} />
           </div>
+        </div>
+
+        {/* Accordion */}
+        <div className="lg:col-start-1 lg:row-start-2 space-y-6">
+          <div onMouseLeave={() => setPreview(null)}>
+            <ul className="border-t border-white/10">
+              <AccordionItem id={introId} title="Il servizio" open={openId === introId}
+                onToggle={() => toggle(introId)} onPreview={() => setPreview(null)}>
+                <PanelText>{service.intro}</PanelText>
+              </AccordionItem>
+              {service.list && (
+                <AccordionItem id={listId} title={service.listTitle} open={openId === listId}
+                  onToggle={() => toggle(listId)} onPreview={() => setPreview(null)}>
+                  <PlainList list={service.list} />
+                </AccordionItem>
+              )}
+            </ul>
+
+            {sectors.length > 0 && (
+              <>
+                <GroupLabel>Settori</GroupLabel>
+                <ul className="border-t border-white/10">
+                  {sectors.map((sec, i) => (
+                    <AccordionItem key={sec.id} id={sec.id} index={String(i + 1).padStart(2, "0")}
+                      title={sec.name} open={openId === sec.id}
+                      onToggle={() => toggle(sec.id)} onPreview={() => setPreview(sec.id)}>
+                      <PanelText>{sec.text}</PanelText>
+                      {openId === sec.id && sec.media && <PanelMedia media={sec.media} />}
+                    </AccordionItem>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+
+          {service.highlight && <Highlight highlight={service.highlight} />}
+          <CtaPreventivo />
         </div>
       </div>
     </section>
