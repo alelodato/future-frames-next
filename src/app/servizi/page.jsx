@@ -259,13 +259,29 @@ function DesktopServices({ openId, setOpenId }) {
     return () => triggers.forEach((t) => t && t.kill());
   }, []);
 
+  // Distanza del titolo dall'inizio del blocco: l'immagine parte alla stessa altezza
+  const rootRef = useRef(null);
+  useEffect(() => {
+    const measure = () => {
+      const block = blockRefs.current[0];
+      const title = block?.querySelector("h2");
+      if (!block || !title || !rootRef.current) return;
+      const top = title.getBoundingClientRect().top - block.getBoundingClientRect().top;
+      rootRef.current.style.setProperty("--servizi-title-top", `${Math.round(top)}px`);
+    };
+    measure();
+    document.fonts?.ready.then(measure);
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
+
   const current = services[active];
   const sector = current.sectors?.find((sec) => sec.id === (preview || openId));
   const overlay = sector?.media;
   const toggle = (id) => setOpenId(openId === id ? null : id);
 
   return (
-    <div className="hidden lg:grid grid-cols-2 relative">
+    <div ref={rootRef} className="hidden lg:grid grid-cols-2 relative" style={{ "--servizi-title-top": "204px" }}>
       {/* Testi */}
       <div className="pl-12 xl:pl-20 2xl:pl-28 pr-6 xl:pr-10">
         {services.map((s, i) => {
@@ -275,7 +291,7 @@ function DesktopServices({ openId, setOpenId }) {
               key={s.id}
               id={s.id}
               ref={(el) => (blockRefs.current[i] = el)}
-              className={`min-h-screen flex flex-col justify-center gap-6 py-24 transition-all duration-700 ease-out ${isActive ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8 pointer-events-none"}`}
+              className={`min-h-screen flex flex-col justify-start gap-6 pt-[160px] pb-24 transition-all duration-700 ease-out ${isActive ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8 pointer-events-none"}`}
             >
               <div className="flex items-center gap-3">
                 <span className={`font-montserrat ${fs.label} uppercase tracking-[0.5em] text-zinc-500`}>{s.index}</span>
@@ -319,9 +335,9 @@ function DesktopServices({ openId, setOpenId }) {
 
       {/* Immagine fissa */}
       <div className="relative">
-        <div className="sticky top-0 h-screen flex items-center pr-12 xl:pr-20 2xl:pr-28 pl-6 xl:pl-10">
+        <div className="sticky top-0 h-screen flex items-start pt-[var(--servizi-title-top)] pr-12 xl:pr-20 2xl:pr-28 pl-6 xl:pl-10">
           <div className="relative w-full overflow-hidden rounded-3xl border border-white/8 shadow-[0_40px_120px_rgba(0,0,0,0.9)]"
-            style={{ height: "min(78vh, 780px)" }}>
+            style={{ height: "min(calc(100vh - var(--servizi-title-top) - 72px), 560px)" }}>
             {services.map((s, i) => (
               <div key={s.id}
                 className={`absolute inset-0 transition-all duration-700 ease-out ${i === active && !overlay ? "opacity-100 scale-100" : "opacity-0 scale-[1.04]"}`}>
@@ -349,6 +365,16 @@ function scrollToService(id) {
   const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
   const el = document.getElementById(isDesktop ? id : `${id}-m`) || document.getElementById(id);
   if (!el) return;
+  if (isDesktop) {
+    // Su desktop il blocco ha già lo spazio per la barra: lo portiamo in cima,
+    // così titolo e immagine risultano allineati
+    // offsetTop ignora la traslazione dell'animazione d'ingresso del blocco
+    let top = 0;
+    for (let n = el; n; n = n.offsetParent) top += n.offsetTop;
+    window.scrollTo({ top, behavior: "smooth" });
+    window.history.replaceState(null, "", `#${id}`);
+    return;
+  }
   // Porta l'inizio del contenuto subito sotto la barra di navigazione fissa
   const first = el.firstElementChild || el;
   const headerH = document.querySelector("header")?.offsetHeight || 96;
