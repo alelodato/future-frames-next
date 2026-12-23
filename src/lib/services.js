@@ -113,7 +113,7 @@ export const services = [
         id: "ritratto",
         name: "Ritratto & Corporate",
         text: "Ritratti professionali e immagini aziendali per team, profili e materiali istituzionali.",
-        media: { type: "image", src: "/images/gloria.webp", alt: "Ritratto corporate" },
+        media: { type: "image", src: "/images/ivan.jpeg", alt: "Ritratto corporate" },
       },
       {
         id: "foto-moda",
