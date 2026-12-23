@@ -344,6 +344,64 @@ function DesktopServices({ openId, setOpenId }) {
   );
 }
 
+// ─── NAVIGAZIONE RAPIDA AI SERVIZI ─────────────────────────────
+function scrollToService(id) {
+  const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
+  const el = document.getElementById(isDesktop ? id : `${id}-m`) || document.getElementById(id);
+  if (!el) return;
+  // Porta l'inizio del contenuto subito sotto la barra di navigazione fissa
+  const first = el.firstElementChild || el;
+  const headerH = document.querySelector("header")?.offsetHeight || 96;
+  const y = first.getBoundingClientRect().top + window.scrollY - headerH - 24;
+  window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+  window.history.replaceState(null, "", `#${id}`);
+}
+
+function ArrowDown() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M8 2.5v11M3.5 9 8 13.5 12.5 9" />
+    </svg>
+  );
+}
+
+function ServiceNav() {
+  return (
+    <nav aria-label="Vai al servizio" className="relative z-10 px-5 md:px-8 lg:px-12 xl:px-16 pb-12 lg:pb-16 max-w-7xl mx-auto">
+      <p className="mb-4 font-montserrat text-[0.6rem] md:text-[0.65rem] uppercase tracking-[0.4em] text-violet-400/80">
+        Vai direttamente al servizio
+      </p>
+      <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+        {services.map((s) => {
+          const img = (s.mediaWide || s.media).src;
+          return (
+            <li key={s.id}>
+              <a
+                href={`#${s.id}`}
+                onClick={(e) => { e.preventDefault(); scrollToService(s.id); }}
+                className="group relative flex h-28 md:h-36 lg:h-32 xl:h-36 flex-col justify-end overflow-hidden rounded-2xl border border-white/10 p-4 transition hover:border-violet-400/50"
+              >
+                <img src={img} alt="" loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover opacity-45 transition duration-500 group-hover:scale-105 group-hover:opacity-65" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+                <div className="relative flex items-end justify-between gap-2">
+                  <div>
+                    <span className="block font-montserrat text-[0.55rem] tracking-[0.35em] text-violet-300/80">{s.index}</span>
+                    <span className="block font-antonio text-lg md:text-xl xl:text-2xl tracking-[0.06em] text-white leading-tight">{s.label}</span>
+                  </div>
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-violet-400/40 bg-black/40 text-violet-200 transition group-hover:bg-violet-600 group-hover:text-white">
+                    <ArrowDown />
+                  </span>
+                </div>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
+
 function ServiceSections() {
   const [openId, setOpenId] = useState(null);
 
@@ -382,7 +440,7 @@ export default function Servizi() {
     <div className="min-h-screen text-white" style={{ background: "radial-gradient(ellipse at center, #000000 0%, #000000 8%, #1a0533 30%, #3d0b2d 50%, #1a0533 70%, #000000 88%, #000000 100%)" }}>
 
       {/* ── HERO ── */}
-      <div className="relative min-h-[100svh] md:min-h-0 xl:min-h-[100svh] xl:mb-24">
+      <div className="relative">
 
         <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-72 w-72 rounded-full bg-violet-700/35 blur-3xl" />
         <div className="pointer-events-none absolute bottom-1/4 right-0 h-48 w-48 rounded-full bg-fuchsia-600/15 blur-3xl" />
@@ -390,7 +448,7 @@ export default function Servizi() {
           style={{ backgroundImage: "linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px)", backgroundSize: "80px 80px" }} />
 
         {/* ── MOBILE (< md) ── */}
-        <div className="md:hidden relative z-10 flex flex-col px-5 pt-28 pb-10 gap-10">
+        <div className="md:hidden relative z-10 flex flex-col px-5 pt-28 pb-8 gap-10">
           <div className="flex flex-col">
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px w-6 bg-violet-500 flex-shrink-0" />
@@ -420,14 +478,6 @@ export default function Servizi() {
                 className="font-montserrat text-[0.65rem] uppercase tracking-[0.15em] text-zinc-500 hover:text-white transition">
                 Contattaci →
               </a>
-            </div>
-            <div className="flex gap-2 overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]" style={{ WebkitOverflowScrolling: "touch" }}>
-              {services.map((s) => (
-                <a key={s.id} href={`#${s.id}`}
-                  className="flex-shrink-0 rounded-full border border-violet-500/30 px-4 py-1.5 font-montserrat text-[0.6rem] uppercase tracking-[0.1em] text-zinc-600 hover:border-violet-500/50 hover:text-violet-300 transition">
-                  {s.label}
-                </a>
-              ))}
             </div>
           </div>
         </div>
@@ -477,19 +527,11 @@ export default function Servizi() {
                 Contattaci →
               </a>
             </div>
-            <div className="flex flex-wrap gap-2">
-              {services.map((s) => (
-                <a key={s.id} href={`#${s.id}`}
-                  className="rounded-full border border-violet-500/30 px-4 py-1.5 font-montserrat text-[0.6rem] uppercase tracking-[0.1em] text-zinc-600 hover:border-violet-500/50 hover:text-violet-300 transition">
-                  {s.label}
-                </a>
-              ))}
-            </div>
           </div>
         </div>
 
         {/* ── DESKTOP PICCOLO (lg → xl) — solo testo, no immagini ── */}
-        <div className="hidden lg:flex xl:hidden relative z-10 h-full min-h-[100svh] items-center px-12 max-w-4xl mx-auto">
+        <div className="hidden lg:flex xl:hidden relative z-10 items-center px-12 pt-32 pb-10 max-w-4xl mx-auto">
           <div className="flex flex-col justify-center w-full">
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px w-8 bg-violet-500 flex-shrink-0" />
@@ -520,19 +562,11 @@ export default function Servizi() {
                 Contattaci →
               </a>
             </div>
-            <div className="flex flex-wrap gap-2">
-              {services.map((s) => (
-                <a key={s.id} href={`#${s.id}`}
-                  className="rounded-full border border-violet-500/30 px-3 py-1 font-montserrat text-[0.58rem] uppercase tracking-[0.15em] text-zinc-600 hover:border-violet-500/50 hover:text-violet-300 transition">
-                  {s.label}
-                </a>
-              ))}
-            </div>
           </div>
         </div>
 
         {/* ── DESKTOP GRANDE (xl+) ── */}
-        <div className="hidden xl:flex relative z-10 h-full min-h-[100svh] items-center px-16 max-w-7xl mx-auto gap-12">
+        <div className="hidden xl:flex relative z-10 items-center px-16 pt-24 pb-4 max-w-7xl mx-auto gap-12">
           <div className="flex-1 flex flex-col justify-center min-w-0 max-w-lg">
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px w-8 bg-violet-500 flex-shrink-0" />
@@ -565,22 +599,22 @@ export default function Servizi() {
             </div>
           </div>
 
-          <div className="flex flex-1 items-center justify-end gap-4 h-full py-16">
-            <div className="flex flex-col justify-start flex-1 max-w-[220px] xl:max-w-[260px]" style={{ height: "70vh" }}>
+          <div className="flex flex-1 items-center justify-end gap-4 h-full py-6">
+            <div className="flex flex-col justify-start flex-1 max-w-[220px] xl:max-w-[260px]" style={{ height: "50vh" }}>
               <div className="relative w-full rounded-2xl overflow-hidden border border-violet-500/15"
                 style={{ height: "75%", boxShadow: "0 0 40px rgba(139,92,246,0.12)" }}>
                 <img src="/images/pasta.webp" alt="" className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
               </div>
             </div>
-            <div className="flex flex-col justify-center flex-1 max-w-[220px] xl:max-w-[260px]" style={{ height: "70vh" }}>
+            <div className="flex flex-col justify-center flex-1 max-w-[220px] xl:max-w-[260px]" style={{ height: "50vh" }}>
               <div className="relative w-full rounded-2xl overflow-hidden border border-violet-500/15"
                 style={{ height: "85%", boxShadow: "0 0 40px rgba(139,92,246,0.12)" }}>
                 <img src="/images/candela.webp" alt="" className="w-full h-full object-cover object-center" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
               </div>
             </div>
-            <div className="flex flex-col justify-end flex-1 max-w-[220px] xl:max-w-[260px]" style={{ height: "70vh" }}>
+            <div className="flex flex-col justify-end flex-1 max-w-[220px] xl:max-w-[260px]" style={{ height: "50vh" }}>
               <div className="relative w-full rounded-2xl overflow-hidden border border-violet-500/15"
                 style={{ height: "70%", boxShadow: "0 0 40px rgba(139,92,246,0.12)" }}>
                 <img src="/images/servizi3.jpg" alt="" className="w-full h-full object-cover" />
@@ -592,6 +626,8 @@ export default function Servizi() {
 
         <div className="hidden xl:block absolute left-6 top-1/2 -translate-y-1/2 h-28 w-px bg-gradient-to-b from-transparent via-violet-500/40 to-transparent" />
       </div>
+
+      <ServiceNav />
 
       <style jsx global>{`
         @keyframes servizi-fade-in {
