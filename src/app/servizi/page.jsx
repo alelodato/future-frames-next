@@ -557,7 +557,7 @@ export default function Servizi() {
         </div>
 
         {/* ── DESKTOP PICCOLO (lg → xl) — solo testo, no immagini ── */}
-        <div className="hidden lg:flex xl:hidden relative z-10 items-center px-12 pt-32 pb-10 max-w-4xl mx-auto">
+        <div className="hidden lg:flex xl:hidden relative z-10 items-center px-12 pt-36 pb-20 min-h-[90svh] max-w-4xl mx-auto">
           <div className="flex flex-col justify-center w-full">
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px w-8 bg-violet-500 flex-shrink-0" />
@@ -592,7 +592,7 @@ export default function Servizi() {
         </div>
 
         {/* ── DESKTOP GRANDE (xl+) ── */}
-        <div className="hidden xl:flex relative z-10 items-center px-16 pt-24 pb-4 max-w-7xl mx-auto gap-12">
+        <div className="hidden xl:flex relative z-10 items-center px-16 pt-36 pb-20 min-h-[100svh] max-w-7xl mx-auto gap-12">
           <div className="flex-1 flex flex-col justify-center min-w-0 max-w-lg">
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px w-8 bg-violet-500 flex-shrink-0" />
@@ -625,22 +625,22 @@ export default function Servizi() {
             </div>
           </div>
 
-          <div className="flex flex-1 items-center justify-end gap-4 h-full py-6">
-            <div className="flex flex-col justify-start flex-1 max-w-[220px] xl:max-w-[260px]" style={{ height: "50vh" }}>
+          <div className="flex flex-1 items-center justify-end gap-4 h-full py-10">
+            <div className="flex flex-col justify-start flex-1 max-w-[220px] xl:max-w-[260px]" style={{ height: "62vh" }}>
               <div className="relative w-full rounded-2xl overflow-hidden border border-violet-500/15"
                 style={{ height: "75%", boxShadow: "0 0 40px rgba(139,92,246,0.12)" }}>
                 <img src="/images/pasta.webp" alt="" className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
               </div>
             </div>
-            <div className="flex flex-col justify-center flex-1 max-w-[220px] xl:max-w-[260px]" style={{ height: "50vh" }}>
+            <div className="flex flex-col justify-center flex-1 max-w-[220px] xl:max-w-[260px]" style={{ height: "62vh" }}>
               <div className="relative w-full rounded-2xl overflow-hidden border border-violet-500/15"
                 style={{ height: "85%", boxShadow: "0 0 40px rgba(139,92,246,0.12)" }}>
                 <img src="/images/candela.webp" alt="" className="w-full h-full object-cover object-center" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
               </div>
             </div>
-            <div className="flex flex-col justify-end flex-1 max-w-[220px] xl:max-w-[260px]" style={{ height: "50vh" }}>
+            <div className="flex flex-col justify-end flex-1 max-w-[220px] xl:max-w-[260px]" style={{ height: "62vh" }}>
               <div className="relative w-full rounded-2xl overflow-hidden border border-violet-500/15"
                 style={{ height: "70%", boxShadow: "0 0 40px rgba(139,92,246,0.12)" }}>
                 <img src="/images/servizi3.jpg" alt="" className="w-full h-full object-cover" />
