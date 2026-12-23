@@ -14,9 +14,11 @@ export default function Footer() {
               <img src="/images/logo-gradient.png" alt="Future Frames Logo" className="h-24 w-auto py-4" />
             </Link>
             <p className="font-montserrat text-xs text-zinc-300 leading-relaxed">
-              Agenzia creativa specializzata in{" "}
-              <span className="text-violet-300">fotografia</span> e{" "}
-              <span className="text-violet-300">videomaking</span>.
+              Agenzia creativa a Roma:{" "}
+              <span className="text-violet-300">video</span>,{" "}
+              <span className="text-violet-300">foto</span>,{" "}
+              <span className="text-violet-300">drone</span> e{" "}
+              <span className="text-violet-300">presenza online</span>.
             </p>
             <p className="font-montserrat text-[0.6rem] text-zinc-600">
               P.IVA: 17267201006
