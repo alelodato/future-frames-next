@@ -188,11 +188,11 @@ export default function Navbar() {
             </span>
           </div>
           <div className="flex items-center gap-3">
-            <a href="https://www.instagram.com/futureframes" target="_blank" rel="noopener noreferrer" aria-label="Instagram di Future Frames"
+            <a href="https://www.instagram.com/futureframes_photoevideo" target="_blank" rel="noopener noreferrer" aria-label="Instagram di Future Frames"
               className="flex h-9 w-9 items-center justify-center rounded-full border border-violet-500/25 bg-violet-900/15 text-zinc-400 transition hover:text-violet-300 hover:border-violet-400/40">
               <i className="fa-brands fa-instagram text-sm" />
             </a>
-            <a href="https://www.vimeo.com" target="_blank" rel="noopener noreferrer" aria-label="Vimeo di Future Frames"
+            <a href="https://vimeo.com/futureframes" target="_blank" rel="noopener noreferrer" aria-label="Vimeo di Future Frames"
               className="flex h-9 w-9 items-center justify-center rounded-full border border-violet-500/25 bg-violet-900/15 text-zinc-400 transition hover:text-violet-300 hover:border-violet-400/40">
               <i className="fa-brands fa-vimeo-v text-sm" />
             </a>

@@ -1,269 +1,212 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-gsap.registerPlugin(ScrollTrigger);
+import { services } from "@/lib/services";
 
-const services = [
-  {
-    id: "videolezioni",
-    index: "01",
-    icon: "fa-solid fa-video",
-    label: "Videolezioni",
-    title: "Formazione chiara,",
-    subtitle: "organizzata e riutilizzabile.",
-    body: "Progettiamo video lezioni per aziende che hanno necessità di formare team e dipendenti. Strutturiamo contenuti semplici da seguire e pronti per essere utilizzati nel tempo.",
-    list: [],
-    media: { type: "image", src: "/images/videolezioni.webp", alt: "Videolezioni aziendali" },
-  },
-  {
-    id: "eventi",
-    index: "02",
-    icon: "fa-solid fa-calendar-star",
-    label: "Eventi",
-    title: "Contenuti visivi su misura",
-    subtitle: "che restano anche dopo l'evento.",
-    body: "Realizziamo foto e video per eventi aziendali e privati, creando materiali utili per comunicazione e marketing.",
-    list: [],
-    media: { type: "image", src: "/images/eventi.webp", alt: "Fotografia eventi" },
-  },
-  {
-    id: "podcast",
-    index: "03",
-    icon: "fa-solid fa-microphone",
-    label: "Podcast",
-    title: "Un podcast completo,",
-    subtitle: "pronto per essere pubblicato.",
-    body: "Dall'idea al set, fino al montaggio: gestiamo ogni fase per creare contenuti coerenti e distribuiti su più piattaforme.",
-    list: [],
-    media: { type: "image", src: "/images/podcast.webp", alt: "Podcast" },
-  },
-  {
-    id: "moda",
-    index: "04",
-    icon: "fa-solid fa-shirt",
-    label: "Moda, Beauty & Wellness",
-    title: "Immagine coerente",
-    subtitle: "per brand e servizi.",
-    body: "Produciamo contenuti per moda, centri estetici e spa, valorizzando prodotti, trattamenti e ambienti.",
-    list: [],
-    media: { type: "video", src: "/videos/moda.mp4", alt: "Moda Beauty Wellness" },
-  },
-  {
-    id: "healthcare",
-    index: "05",
-    icon: "fa-solid fa-heart-pulse",
-    label: "Healthcare & Pharma",
-    title: "Comunicazione chiara",
-    subtitle: "in ambito sanitario.",
-    body: "Realizziamo contenuti per studi e aziende medicali, traducendo informazioni complesse in video comprensibili.",
-    list: [],
-    media: { type: "image", src: "/images/settore-sanitario.webp", alt: "Healthcare Pharma" },
-  },
-  {
-    id: "food",
-    index: "06",
-    icon: "fa-solid fa-utensils",
-    label: "Food & Beverage",
-    title: "Contenuti che",
-    subtitle: "valorizzano il prodotto.",
-    body: "Costruiamo l'immagine visiva di ristoranti e brand food con contenuti pensati per social, menu e campagne.",
-    list: [],
-    media: { type: "video", src: "/videos/food.mp4", alt: "Food video" },
-  },
-  {
-    id: "ecommerce",
-    index: "07",
-    icon: "fa-solid fa-box-open",
-    label: "E-commerce & Still Life",
-    title: "Immagini pulite,",
-    subtitle: "precise e coerenti.",
-    body: "Realizziamo contenuti prodotti in studio e con fondali, attraverso set controllati e soluzioni adatte a cataloghi ed e-commerce.",
-    list: [],
-    media: { type: "image", src: "/images/borsa.webp", alt: "E-commerce Still Life" },
-  },
-  {
-    id: "spot",
-    index: "08",
-    icon: "fa-solid fa-clapperboard",
-    label: "Spot Pubblicitari",
-    title: "Video pensati per comunicare,",
-    subtitle: "con un approccio cinematografico.",
-    body: "Sviluppiamo spot partendo dal messaggio, fino alla realizzazione completa. Gestiamo produzioni strutturate con troupe, regia e organizzazione tecnica, per ottenere un risultato più curato e costruito.",
-    list: [],
-    media: { type: "image", src: "/images/spot.webp", alt: "Spot pubblicitari" },
-  },
-  {
-    id: "cinema",
-    index: "09",
-    icon: "fa-solid fa-film",
-    label: "Montaggio Video Per Cinema & TV",
-    title: "Montaggio narrativo",
-    subtitle: "per produzioni strutturate.",
-    body: "Collaboriamo con produzioni cinematografiche e televisive per documentari, cortometraggi e contenuti destinati alla distribuzione.",
-    list: [],
-    media: { type: "image", src: "/images/montaggio.webp", alt: "Montaggio Cinema TV" },
-  },
-];
-
-// ─── STICKY SERVICES (xl+) ────────────────────────────────────
-function StickyServices() {
-  const containerRef = useRef(null);
-  const mediaRefs = useRef([]);
-  const textRefs = useRef([]);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      mediaRefs.current.forEach((el, i) => {
-        if (!el) return;
-        if (i === 0) { gsap.set(el, { opacity: 1, scale: 1 }); return; }
-        gsap.set(el, { opacity: 0, scale: 1.04 });
-      });
-      textRefs.current.forEach((el, i) => {
-        if (!el) return;
-        if (i === 0) { gsap.set(el, { opacity: 1, y: 0 }); return; }
-        gsap.set(el, { opacity: 0, y: 32 });
-      });
-      services.forEach((_, i) => {
-        const textEl = textRefs.current[i];
-        const mediaEl = mediaRefs.current[i];
-        const prevTextEl = textRefs.current[i - 1];
-        const prevMediaEl = mediaRefs.current[i - 1];
-        if (!textEl || i === 0) return;
-        ScrollTrigger.create({
-          trigger: textEl,
-          start: "top 55%",
-          end: "bottom 45%",
-          onEnter: () => {
-            if (prevMediaEl) gsap.to(prevMediaEl, { opacity: 0, scale: 0.97, duration: 0.7, ease: "expo.out" });
-            if (prevTextEl) gsap.to(prevTextEl, { opacity: 0, y: -24, duration: 0.5, ease: "expo.out" });
-            gsap.to(mediaEl, { opacity: 1, scale: 1, duration: 0.9, ease: "expo.out" });
-            gsap.to(textEl, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" });
-          },
-          onLeaveBack: () => {
-            if (prevMediaEl) gsap.to(prevMediaEl, { opacity: 1, scale: 1, duration: 0.7, ease: "expo.out" });
-            if (prevTextEl) gsap.to(prevTextEl, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" });
-            gsap.to(mediaEl, { opacity: 0, scale: 1.04, duration: 0.6, ease: "expo.out" });
-            gsap.to(textEl, { opacity: 0, y: 32, duration: 0.5, ease: "expo.out" });
-          },
-        });
-      });
-    }, containerRef);
-    return () => ctx.revert();
-  }, []);
-
+// ─── MEDIA (immagine o video) con dissolvenza al cambio ─────────
+function ServiceMedia({ media, label }) {
   return (
-    <div ref={containerRef} className="hidden xl:grid grid-cols-2 relative">
-      <div className="py-24 px-16 space-y-0">
-        {services.map((s, i) => (
-          <div
-            key={s.id}
-            id={s.id}
-            ref={el => textRefs.current[i] = el}
-            className="min-h-screen flex flex-col justify-center py-16 space-y-5"
-          >
-            <div className="flex items-center gap-3">
-              <span className="font-montserrat text-[0.55rem] uppercase tracking-[0.5em] text-zinc-600">{s.index}</span>
-              <div className="h-px w-8 bg-gradient-to-r from-transparent via-violet-500/40 to-transparent" />
-              <i className={`${s.icon} text-violet-400/60 text-xs`} />
-              <span className="font-montserrat text-[0.55rem] uppercase tracking-[0.5em] text-violet-500/60">{s.label}</span>
-            </div>
-            <div>
-              <h2 className="font-antonio text-4xl xl:text-5xl text-white leading-tight">{s.title}</h2>
-              <h2 className="font-antonio text-4xl xl:text-5xl text-violet-300 leading-tight">{s.subtitle}</h2>
-            </div>
-            <div className="h-px w-32 bg-gradient-to-r from-transparent via-violet-500/40 to-transparent" />
-            {s.body && (
-              <p className="font-montserrat text-l leading-relaxed text-zinc-200 max-w-sm">{s.body}</p>
-            )}
-            <Link href="/contact"
-              className="inline-flex self-start items-center gap-2 rounded-full border border-violet-400/40 px-6 py-2.5 font-montserrat text-xs uppercase tracking-[0.25em] text-violet-300 transition hover:bg-violet-900/30 hover:border-violet-400/70">
-              Richiedi un preventivo
-              <i className="fa-solid fa-arrow-right text-[0.6rem]" />
-            </Link>
-          </div>
-        ))}
-      </div>
-      <div className="relative">
-        <div className="sticky top-0 h-screen flex items-center justify-center px-12">
-          <div className="relative w-full" style={{ height: "70vh", maxHeight: "680px" }}>
-            <div className="pointer-events-none absolute inset-0 rounded-3xl"
-              style={{ background: "radial-gradient(ellipse at 60% 40%, rgba(139,92,246,0.18) 0%, transparent 70%)" }} />
-            {services.map((s, i) => (
-              <div key={s.id} ref={el => mediaRefs.current[i] = el}
-                className="absolute inset-0 overflow-hidden rounded-3xl border border-white/8 shadow-[0_40px_120px_rgba(0,0,0,0.9)]">
-                {s.media.type === "video" ? (
-                  <video src={s.media.src} autoPlay muted loop playsInline className="h-full w-full object-cover" />
-                ) : (
-                  <img src={s.media.src} alt={s.media.alt} className="h-full w-full object-cover" />
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-                <div className="absolute top-6 left-6">
-                  <span className="font-montserrat text-[0.55rem] uppercase tracking-[0.4em] text-zinc-400 border border-zinc-700/60 bg-black/40 backdrop-blur-sm px-3 py-1.5 rounded-full">
-                    {s.label}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+    <div key={media.src} className="servizi-fade absolute inset-0">
+      {media.type === "video" ? (
+        <video src={media.src} autoPlay muted loop playsInline className="h-full w-full object-cover" />
+      ) : (
+        <img src={media.src} alt={media.alt} className="h-full w-full object-cover" loading="lazy" />
+      )}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+      <div className="absolute top-5 left-5">
+        <span className="font-montserrat text-[0.55rem] uppercase tracking-[0.4em] text-zinc-300 border border-zinc-700/60 bg-black/40 backdrop-blur-sm px-3 py-1.5 rounded-full">
+          {label}
+        </span>
       </div>
     </div>
   );
 }
 
-function MobileServices() {
+function CtaPreventivo() {
   return (
-    <div className="xl:hidden px-5 md:px-8 py-8 space-y-16">
-      {services.map((s) => (
-        <section key={s.id} id={`${s.id}-mobile`} className="space-y-5">
+    <Link href="/contact"
+      className="inline-flex self-start items-center gap-2 rounded-full border border-violet-400/40 px-6 py-2.5 font-montserrat text-xs uppercase tracking-[0.25em] text-violet-300 transition hover:bg-violet-900/30 hover:border-violet-400/70">
+      Richiedi un preventivo
+      <i className="fa-solid fa-arrow-right text-[0.6rem]" />
+    </Link>
+  );
+}
+
+// ─── SETTORI (secondo livello, a fisarmonica) ──────────────────
+function SectorList({ service, openId, setOpenId, setPreview }) {
+  return (
+    <div>
+      <p className="font-montserrat text-[0.6rem] uppercase tracking-[0.4em] text-violet-400/80 mb-3">
+        Settori
+      </p>
+      <ul className="border-t border-white/10">
+        {service.sectors.map((sec, i) => {
+          const open = openId === sec.id;
+          return (
+            <li key={sec.id} id={sec.id} className="scroll-mt-28 border-b border-white/10">
+              <button
+                type="button"
+                aria-expanded={open}
+                aria-controls={`${sec.id}-panel`}
+                onClick={() => setOpenId(open ? null : sec.id)}
+                onMouseEnter={() => setPreview(sec.id)}
+                onFocus={() => setPreview(sec.id)}
+                className="group flex w-full items-center gap-4 py-3.5 text-left"
+              >
+                <span className="font-montserrat text-[0.55rem] tracking-[0.3em] text-zinc-600 w-5">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className={`flex-1 font-antonio text-lg md:text-xl tracking-[0.06em] transition ${open ? "text-violet-300" : "text-zinc-100 group-hover:text-violet-200"}`}>
+                  {sec.name}
+                </span>
+                <i className={`fa-solid fa-plus text-[0.7rem] text-violet-400/70 transition-transform duration-300 ${open ? "rotate-45" : ""}`} />
+              </button>
+              <div
+                id={`${sec.id}-panel`}
+                className={`grid transition-all duration-300 ease-out ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+              >
+                <div className="overflow-hidden">
+                  <p className="pb-4 pl-9 pr-6 font-montserrat text-sm leading-relaxed text-zinc-300">{sec.text}</p>
+                  {open && sec.media && (
+                    <div className="lg:hidden ml-9 mb-4 h-40 overflow-hidden rounded-xl border border-white/10">
+                      {sec.media.type === "video" ? (
+                        <video src={sec.media.src} autoPlay muted loop playsInline className="h-full w-full object-cover" />
+                      ) : (
+                        <img src={sec.media.src} alt={sec.media.alt} className="h-full w-full object-cover" loading="lazy" />
+                      )}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+// ─── ELENCO SEMPLICE (drone, siti web) ─────────────────────────
+function PlainList({ service }) {
+  return (
+    <div>
+      <p className="font-montserrat text-[0.6rem] uppercase tracking-[0.4em] text-violet-400/80 mb-3">
+        {service.listTitle}
+      </p>
+      <ul className="space-y-3">
+        {service.list.map((item) => (
+          <li key={item.name} className="flex gap-3 font-montserrat text-sm leading-relaxed text-zinc-300">
+            <i className="fa-solid fa-check mt-1 text-[0.65rem] text-violet-400" />
+            <span>
+              <span className="text-zinc-100 font-medium">{item.name}</span>
+              {item.text && <>: {item.text}</>}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function Highlight({ highlight }) {
+  return (
+    <div className="rounded-2xl border border-violet-500/30 bg-violet-950/30 p-5">
+      <div className="flex items-center gap-3 mb-3">
+        <i className="fa-solid fa-shield-check text-violet-300" />
+        <p className="font-antonio text-lg tracking-[0.06em] text-white">{highlight.title}</p>
+      </div>
+      <ul className="flex flex-wrap gap-2">
+        {highlight.items.map((it) => (
+          <li key={it} className="rounded-full border border-violet-400/30 px-3 py-1 font-montserrat text-[0.65rem] uppercase tracking-[0.12em] text-violet-200">
+            {it}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+// ─── SEZIONE SERVIZIO ──────────────────────────────────────────
+function ServiceSection({ service, openId, setOpenId }) {
+  const [preview, setPreview] = useState(null);
+  const sectors = service.sectors || [];
+  const activeId = sectors.some((s) => s.id === openId) ? openId : preview;
+  const active = sectors.find((s) => s.id === activeId);
+  const media = active?.media || service.media;
+  const mediaLabel = active ? active.name : service.label;
+
+  return (
+    <section id={service.id} aria-labelledby={`${service.id}-title`}
+      className="scroll-mt-20 px-5 md:px-8 lg:px-16 py-16 lg:py-24 max-w-7xl mx-auto">
+      <div className="grid gap-10 lg:grid-cols-2 lg:gap-16 items-start">
+
+        {/* Testo */}
+        <div className="space-y-6 lg:order-1 order-2">
           <div className="flex items-center gap-3">
-            <span className="font-montserrat text-[0.55rem] uppercase tracking-[0.5em] text-zinc-600">{s.index}</span>
-            <div className="h-px w-6 bg-gradient-to-r from-transparent via-violet-500/40 to-transparent" />
-            <i className={`${s.icon} text-violet-400/60 text-xs`} />
-            <span className="font-montserrat text-[0.55rem] uppercase tracking-[0.5em] text-violet-500/60">{s.label}</span>
+            <span className="font-montserrat text-[0.55rem] uppercase tracking-[0.5em] text-zinc-600">{service.index}</span>
+            <div className="h-px w-8 bg-gradient-to-r from-transparent via-violet-500/40 to-transparent" />
+            <i className={`${service.icon} text-violet-400/70 text-xs`} />
           </div>
           <div>
-            <h2 className="font-antonio text-3xl md:text-4xl text-white leading-tight">{s.title}</h2>
-            <h2 className="font-antonio text-3xl md:text-4xl text-violet-300 leading-tight">{s.subtitle}</h2>
+            <h2 id={`${service.id}-title`} className="font-antonio text-5xl md:text-6xl text-white leading-none">{service.label}</h2>
+            <p className="mt-3 font-antonio text-2xl md:text-3xl text-violet-300 leading-tight">{service.subtitle}</p>
           </div>
-          <div className="flex justify-center">
-            <div className="relative overflow-hidden rounded-2xl border border-violet-500/15 w-full md:max-w-lg"
-              style={{ height: "260px", boxShadow: "0 0 30px rgba(139,92,246,0.08)" }}>
-              {s.media.type === "video" ? (
-                <video src={s.media.src} autoPlay muted loop playsInline className="h-full w-full object-cover" />
-              ) : (
-                <img src={s.media.src} alt={s.media.alt} className="h-full w-full object-cover" loading="lazy" />
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+          <div className="h-px w-32 bg-gradient-to-r from-transparent via-violet-500/40 to-transparent" />
+          <p className="font-montserrat text-sm md:text-base leading-relaxed text-zinc-200 max-w-xl">{service.intro}</p>
+
+          {sectors.length > 0 && (
+            <div onMouseLeave={() => setPreview(null)}>
+              <SectorList service={service} openId={openId} setOpenId={setOpenId} setPreview={setPreview} />
             </div>
+          )}
+          {service.list && <PlainList service={service} />}
+          {service.highlight && <Highlight highlight={service.highlight} />}
+
+          <CtaPreventivo />
+        </div>
+
+        {/* Media */}
+        <div className="lg:order-2 order-1 lg:sticky lg:top-28">
+          <div className="relative w-full overflow-hidden rounded-3xl border border-white/8 shadow-[0_40px_120px_rgba(0,0,0,0.9)] h-[260px] md:h-[380px] lg:h-[70vh] lg:max-h-[620px]">
+            <div className="pointer-events-none absolute inset-0 z-10 rounded-3xl"
+              style={{ background: "radial-gradient(ellipse at 60% 40%, rgba(139,92,246,0.12) 0%, transparent 70%)" }} />
+            <ServiceMedia media={media} label={mediaLabel} />
           </div>
-          <div className="space-y-4 border-l border-violet-500/30 pl-5">
-            {s.body && <p className="font-montserrat text-sm leading-relaxed text-zinc-200">{s.body}</p>}
-            <Link href="/contact"
-              className="inline-flex items-center gap-2 rounded-full border border-violet-400/40 px-5 py-2 font-montserrat text-xs uppercase tracking-[0.2em] text-violet-300 transition hover:bg-violet-900/30">
-              Richiedi un preventivo
-              <i className="fa-solid fa-arrow-right text-[0.6rem]" />
-            </Link>
-          </div>
-        </section>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ServiceSections() {
+  const [openId, setOpenId] = useState(null);
+
+  // Apertura da ancora: /servizi#videomaking (servizio) oppure /servizi#spot (settore)
+  useEffect(() => {
+    const openFromHash = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      if (!id) return;
+      const isSector = services.some((s) => s.sectors?.some((sec) => sec.id === id));
+      if (isSector) setOpenId(id);
+      setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: isSector ? "center" : "start" });
+      }, 300);
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, []);
+
+  return (
+    <div className="divide-y divide-white/5">
+      {services.map((s) => (
+        <ServiceSection key={s.id} service={s} openId={openId} setOpenId={setOpenId} />
       ))}
     </div>
   );
 }
 
 export default function Servizi() {
-  useEffect(() => {
-    const hash = window.location.hash;
-    if (hash) {
-      setTimeout(() => {
-        const section = document.querySelector(hash);
-        if (section) section.scrollIntoView({ behavior: "smooth" });
-      }, 300);
-    }
-  }, []);
-
   return (
     <div className="min-h-screen text-white" style={{ background: "radial-gradient(ellipse at center, #000000 0%, #000000 8%, #1a0533 30%, #3d0b2d 50%, #1a0533 70%, #000000 88%, #000000 100%)" }}>
 
@@ -281,7 +224,7 @@ export default function Servizi() {
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px w-6 bg-violet-500 flex-shrink-0" />
               <p className="font-montserrat text-[0.6rem] uppercase tracking-[0.4em] text-violet-400">
-                Fotografia & Videomaking
+                Agenzia creativa a Roma
               </p>
             </div>
             <h1 className="leading-[1.1] mb-6">
@@ -290,8 +233,8 @@ export default function Servizi() {
               <span className="block font-antonio text-[3rem] text-violet-300">e Affidabilità.</span>
             </h1>
             <p className="font-montserrat text-[0.8rem] leading-relaxed text-zinc-200 max-w-[90%]">
-              Future Frames sviluppa progetti visivi seguendo tutte le fasi operative, dalla progettazione alla consegna finale.
-              Un unico processo strutturato permette di mantenere coerenza, controllo e qualità su ogni contenuto realizzato.
+              Sviluppiamo progetti visivi seguendo tutte le fasi operative, dalla progettazione alla consegna finale.
+              Un unico processo strutturato ci permette di mantenere coerenza, controllo e qualità su ogni contenuto realizzato.
             </p>
           </div>
           <div className="flex flex-col gap-5">
@@ -308,7 +251,7 @@ export default function Servizi() {
             </div>
             <div className="flex gap-2 overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]" style={{ WebkitOverflowScrolling: "touch" }}>
               {services.map((s) => (
-                <a key={s.id} href={`#${s.id}-mobile`}
+                <a key={s.id} href={`#${s.id}`}
                   className="flex-shrink-0 rounded-full border border-violet-500/30 px-4 py-1.5 font-montserrat text-[0.6rem] uppercase tracking-[0.1em] text-zinc-600 hover:border-violet-500/50 hover:text-violet-300 transition">
                   {s.label}
                 </a>
@@ -323,7 +266,7 @@ export default function Servizi() {
             <div className="flex items-center gap-3 mb-5">
               <div className="h-px w-6 bg-violet-500 flex-shrink-0" />
               <p className="font-montserrat text-[0.6rem] uppercase tracking-[0.4em] text-violet-400">
-                Fotografia & Videomaking
+                Agenzia creativa a Roma
               </p>
             </div>
             <h1 className="leading-[1.05]">
@@ -347,8 +290,8 @@ export default function Servizi() {
 
           <div className="flex flex-col gap-4">
             <p className="font-montserrat text-sm leading-relaxed text-zinc-200 max-w-lg">
-              Future Frames sviluppa progetti visivi seguendo tutte le fasi operative, dalla progettazione alla consegna finale.
-              Un unico processo strutturato permette di mantenere coerenza, controllo e qualità su ogni contenuto realizzato.
+              Sviluppiamo progetti visivi seguendo tutte le fasi operative, dalla progettazione alla consegna finale.
+              Un unico processo strutturato ci permette di mantenere coerenza, controllo e qualità su ogni contenuto realizzato.
             </p>
             <div className="flex items-center gap-5">
               <a href="/portfolio"
@@ -363,7 +306,7 @@ export default function Servizi() {
             </div>
             <div className="flex flex-wrap gap-2">
               {services.map((s) => (
-                <a key={s.id} href={`#${s.id}-mobile`}
+                <a key={s.id} href={`#${s.id}`}
                   className="rounded-full border border-violet-500/30 px-4 py-1.5 font-montserrat text-[0.6rem] uppercase tracking-[0.1em] text-zinc-600 hover:border-violet-500/50 hover:text-violet-300 transition">
                   {s.label}
                 </a>
@@ -378,7 +321,7 @@ export default function Servizi() {
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px w-8 bg-violet-500 flex-shrink-0" />
               <p className="font-montserrat text-[0.55rem] uppercase tracking-[0.45em] text-violet-400">
-                Fotografia & Videomaking
+                Agenzia creativa a Roma
               </p>
             </div>
             <h1 className="leading-none mb-6">
@@ -388,8 +331,8 @@ export default function Servizi() {
             </h1>
             <div className="mb-8 max-w-md">
               <p className="font-montserrat text-sm leading-relaxed text-zinc-200">
-                Future Frames sviluppa progetti visivi seguendo tutte le fasi operative, dalla progettazione alla consegna finale.
-                Un unico processo strutturato permette di mantenere coerenza, controllo e qualità su ogni contenuto realizzato.
+                Sviluppiamo progetti visivi seguendo tutte le fasi operative, dalla progettazione alla consegna finale.
+                Un unico processo strutturato ci permette di mantenere coerenza, controllo e qualità su ogni contenuto realizzato.
               </p>
             </div>
             <div className="flex items-center gap-5 mb-8">
@@ -420,7 +363,7 @@ export default function Servizi() {
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px w-8 bg-violet-500 flex-shrink-0" />
               <p className="font-montserrat text-[0.55rem] uppercase tracking-[0.45em] text-violet-400">
-                Fotografia & Videomaking
+                Agenzia creativa a Roma
               </p>
             </div>
             <h1 className="leading-none mb-6">
@@ -430,8 +373,8 @@ export default function Servizi() {
             </h1>
             <div className="mb-8 max-w-sm">
               <p className="font-montserrat text-sm leading-relaxed text-zinc-200">
-                Future Frames sviluppa progetti visivi seguendo tutte le fasi operative, dalla progettazione alla consegna finale.
-                Un unico processo strutturato permette di mantenere coerenza, controllo e qualità su ogni contenuto realizzato.
+                Sviluppiamo progetti visivi seguendo tutte le fasi operative, dalla progettazione alla consegna finale.
+                Un unico processo strutturato ci permette di mantenere coerenza, controllo e qualità su ogni contenuto realizzato.
               </p>
             </div>
             <div className="flex items-center gap-5">
@@ -475,15 +418,16 @@ export default function Servizi() {
         <div className="hidden xl:block absolute left-6 top-1/2 -translate-y-1/2 h-28 w-px bg-gradient-to-b from-transparent via-violet-500/40 to-transparent" />
       </div>
 
-      <style jsx>{`
-        @keyframes scrollLight {
-          0%   { top: -50%; }
-          100% { top: 150%; }
+      <style jsx global>{`
+        @keyframes servizi-fade-in {
+          from { opacity: 0; transform: scale(1.03); }
+          to   { opacity: 1; transform: scale(1); }
         }
+        .servizi-fade { animation: servizi-fade-in 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        @media (prefers-reduced-motion: reduce) { .servizi-fade { animation: none; } }
       `}</style>
 
-      <StickyServices />
-      <MobileServices />
+      <ServiceSections />
     </div>
   );
 }

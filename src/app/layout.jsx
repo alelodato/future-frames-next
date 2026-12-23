@@ -11,11 +11,11 @@ import CookieBanner from "@/components/CookieBanner";
 export const metadata = {
   metadataBase: new URL("https://futureframes.it"),
   title: {
-    default: "Future Frames — Fotografia & Videomaking a Roma",
+    default: "Future Frames — Agenzia creativa a Roma: video, foto, drone e presenza online",
     template: "%s — Future Frames",
   },
-  description: "Agenzia creativa specializzata in fotografia e videomaking a Roma. Spot aziendali, eventi, podcast, food, fashion e post-produzione.",
-  keywords: ["fotografia Roma", "videomaking Roma", "agenzia video Pomezia", "spot aziendale", "fotografo eventi Roma", "video aziendale"],
+  description: "Agenzia creativa a Roma: video, foto, drone e presenza online. Spot pubblicitari, eventi, podcast, food, Moda, Beauty & Wellness, siti web e campagne.",
+  keywords: ["fotografia Roma", "videomaking Roma", "agenzia video Pomezia", "spot aziendale", "fotografo eventi Roma", "video aziendale", "riprese drone Roma", "siti web Roma", "Meta Ads", "Google Ads"],
   authors: [{ name: "Future Frames" }],
   creator: "Future Frames",
   openGraph: {
@@ -23,14 +23,14 @@ export const metadata = {
     locale: "it_IT",
     url: "https://futureframes.it",
     siteName: "Future Frames",
-    title: "Future Frames — Fotografia & Videomaking a Roma",
-    description: "Agenzia creativa specializzata in fotografia e videomaking a Roma.",
+    title: "Future Frames — Agenzia creativa a Roma: video, foto, drone e presenza online",
+    description: "Agenzia creativa a Roma: video, foto, drone e presenza online. Spot pubblicitari, eventi, podcast, food, Moda, Beauty & Wellness, siti web e campagne.",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Future Frames" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Future Frames — Fotografia & Videomaking a Roma",
-    description: "Agenzia creativa specializzata in fotografia e videomaking a Roma.",
+    title: "Future Frames — Agenzia creativa a Roma: video, foto, drone e presenza online",
+    description: "Agenzia creativa a Roma: video, foto, drone e presenza online. Spot pubblicitari, eventi, podcast, food, Moda, Beauty & Wellness, siti web e campagne.",
     images: ["/og-image.jpg"],
   },
   robots: {

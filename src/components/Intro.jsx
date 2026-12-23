@@ -9,45 +9,7 @@ import CinemaVideo from "./CinemaVideo";
 import ReviewsMarquee from "./ReviewsMarquee";
 import { homeReviews } from "@/lib/reviews";
 import TrustpilotReviewCollector from "./TrustpilotReviewCollector";
-
-const services = [
-  {
-    id: "eventi",
-    img: "/images/eventi.webp",
-    title: "EVENTI",
-    text: "Contenuti foto e video per eventi aziendali, presentazioni, meeting e progetti legati al mondo culturale, editoriale e cinematografico.",
-  },
-  {
-    id: "e-commerce",
-    img: "/images/borsa.webp",
-    title: "E-COMMERCE & STILL LIFE",
-    text: "Contenuti prodotti in studio e con fondali, attraverso set controllati e soluzioni adatte a cataloghi ed e-commerce.",
-  },
-  {
-    id: "podcast",
-    img: "/images/podcast.webp",
-    title: "PODCAST",
-    text: "Produzione completa di podcast video, dalla definizione del format alla registrazione e post-produzione.",
-  },
-  {
-    id: "food",
-    img: "/images/calamaro.webp",
-    title: "FOOD & BEVERAGE",
-    text: "Contenuti foto e video per ristoranti e brand food, pensati per valorizzare il prodotto, piatti e identità visiva.",
-  },
-  {
-    id: "spot pubblicitari",
-    img: "/images/spot.webp",
-    title: "SPOT PUBBLICITARI",
-    text: "Video pubblicitari sviluppati dal concept alla realizzazione, con un approccio cinematografico.",
-  },
-  {
-    id: "montaggio",
-    img: "/images/montaggio2.png",
-    title: "MONTAGGIO VIDEO",
-    text: "Servizi di montaggio e post-produzione per progetti video, inclusi contenuti per cinema, TV e produzioni esterne.",
-  },
-];
+import { services } from "@/lib/services";
 
 function ContactForm() {
   const [name, setName] = useState("");
@@ -206,7 +168,7 @@ export default function Intro() {
                     <div className="flex items-center gap-3 mb-8">
                       <div className="h-px w-8 bg-violet-500/40" />
                       <span className="font-montserrat text-[0.55rem] uppercase tracking-[0.55em] text-violet-400/80">
-                        Fotografia & Videomaking
+                        Agenzia creativa a Roma
                       </span>
                     </div>
 
@@ -228,8 +190,8 @@ export default function Intro() {
 
                     {/* Testo descrittivo — più diretto e con personalità */}
                     <p className="max-w-md font-montserrat text-sm leading-relaxed text-zinc-200 mb-8">
-                      Future Frames è un’agenzia creativa specializzata in <span className="text-violet-300">Fotografia</span> e{" "}
-                      <span className="text-violet-300">Videomaking </span> professionale.
+                      Siamo un’agenzia creativa a Roma: <span className="text-violet-300">video</span>, <span className="text-violet-300">foto</span>,{" "}
+                      <span className="text-violet-300">drone</span> e <span className="text-violet-300">presenza online</span>.
                       <br />
                       Diamo forma ai tuoi momenti e alla tua identità, con immagini che comunicano e restano nel tempo.
                     </p>
@@ -300,7 +262,7 @@ export default function Intro() {
                     I Nostri Servizi
                   </h3>
                   <p className="mt-1 font-montserrat text-xs text-zinc-200">
-                    Dalla fotografia al videomaking, ogni formato raccontato con cura.
+                    Video, foto, drone e presenza online: ogni progetto raccontato con cura.
                   </p>
                 </div>
                 <Link
@@ -313,21 +275,20 @@ export default function Intro() {
               </div>
 
               {/* Griglia cards — desktop */}
-              <div className="hidden sm:grid grid-cols-2 md:grid-cols-3 gap-4">
-                {services.map((s, i) => (
-                  <div key={s.id}
-                    className={services.length === 5 && i === 4 ? "sm:col-span-2 md:col-span-1" : ""}>
+              <div className="hidden sm:grid grid-cols-2 lg:grid-cols-4 gap-4">
+                {services.map((s) => (
+                  <div key={s.id}>
                     <Link href={`/servizi#${s.id}`} className="block h-full">
                       <article className="group relative h-52 sm:h-56 overflow-hidden rounded-2xl border border-white/5 bg-zinc-900/70 shadow-[0_20px_55px_rgba(0,0,0,0.75)] transition duration-300 hover:border-violet-500/30 hover:shadow-[0_20px_55px_rgba(89,28,135,0.3)]">
-                        <img src={s.img} alt={s.title}
+                        <img src={s.media.src} alt={s.label}
                           className="absolute inset-0 h-full w-full object-cover opacity-55 transition duration-500 group-hover:scale-[1.05] group-hover:opacity-75" loading="lazy" />
                         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
                         <div className="absolute top-3 right-3 flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-black/40 opacity-0 backdrop-blur-sm transition duration-300 group-hover:opacity-100">
                           <i className="fa-solid fa-arrow-right text-[0.6rem] text-violet-300" />
                         </div>
                         <div className="relative flex h-full flex-col justify-end p-4">
-                          <h4 className="font-antonio text-lg tracking-[0.18em] uppercase text-white mb-1">{s.title}</h4>
-                          <p className="font-montserrat text-xs text-zinc-300 leading-snug">{s.text}</p>
+                          <h4 className="font-antonio text-lg tracking-[0.18em] uppercase text-white mb-1">{s.label}</h4>
+                          <p className="font-montserrat text-xs text-zinc-300 leading-snug">{s.card}</p>
                         </div>
                       </article>
                     </Link>
@@ -343,12 +304,12 @@ export default function Intro() {
                     <Link key={s.id} href={`/servizi#${s.id}`}
                       className="flex-shrink-0 w-[80vw] snap-center block">
                       <article className="group relative h-64 overflow-hidden rounded-2xl border border-white/5 bg-zinc-900/70 shadow-[0_20px_55px_rgba(0,0,0,0.75)]">
-                        <img src={s.img} alt={s.title}
+                        <img src={s.media.src} alt={s.label}
                           className="absolute inset-0 h-full w-full object-cover opacity-55" loading="lazy" />
                         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
                         <div className="relative flex h-full flex-col justify-end p-5">
-                          <h4 className="font-antonio text-xl tracking-[0.18em] uppercase text-white mb-1">{s.title}</h4>
-                          <p className="font-montserrat text-xs text-zinc-300 leading-snug">{s.text}</p>
+                          <h4 className="font-antonio text-xl tracking-[0.18em] uppercase text-white mb-1">{s.label}</h4>
+                          <p className="font-montserrat text-xs text-zinc-300 leading-snug">{s.card}</p>
                         </div>
                       </article>
                     </Link>

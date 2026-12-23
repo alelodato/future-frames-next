@@ -102,7 +102,7 @@ export default function About() {
               <div>
                 <GlowLine className="w-full mb-6" />
                 <p className="font-montserrat text-md lg:text-xl md:text-base leading-relaxed text-zinc-300">
-                  Future Frames è un’agenzia creativa specializzata in fotografia e filmmaking professionale.
+                  Siamo un’agenzia creativa a Roma: video, foto, drone e presenza online.
                   <br />
                   Diamo forma ai tuoi momenti e alla tua identità, con immagini che comunicano e restano nel tempo.
                 </p>
@@ -144,7 +144,7 @@ export default function About() {
         <FadeReveal>
           <div>
             <p className="font-montserrat text-sm md:hidden leading-relaxed text-zinc-300">
-              Future Frames è un’agenzia creativa specializzata in fotografia e filmmaking professionale.
+              Siamo un’agenzia creativa a Roma: video, foto, drone e presenza online.
               <br />
               Diamo forma ai tuoi momenti e alla tua identità, con immagini che comunicano e restano nel tempo.
             </p>
