@@ -78,7 +78,7 @@ export const services = [
     intro:
       "Fotografia professionale per brand, prodotti e ritratti. Dalla preparazione del set alla post-produzione, curiamo ogni dettaglio per immagini che comunicano valore e restano nel tempo.",
     card: "E-commerce e still life, eventi, food, ritratti corporate, Moda, Beauty & Wellness.",
-    media: { type: "image", src: "/images/borsa.webp", alt: "Fotografia" },
+    media: { type: "image", src: "/images/e-commerce.webp", alt: "Fotografia di prodotto" },
     sectors: [
       {
         id: "ecommerce",
