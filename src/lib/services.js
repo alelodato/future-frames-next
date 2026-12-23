@@ -156,7 +156,9 @@ export const services = [
     intro:
       "Non solo contenuti: costruiamo e facciamo crescere la tua presenza digitale. Realizziamo siti web su misura e gestiamo campagne pubblicitarie mirate, per trasformare le tue immagini e i tuoi video in risultati concreti.",
     card: "Siti web su misura, campagne Meta Ads e Google Ads.",
-    media: { type: "image", src: "/images/Tech.jpg", alt: "Siti web e campagne" },
+    media: { type: "image", src: "/images/siti-web.webp", alt: "Siti web realizzati da Future Frames su computer e smartphone", overlay: false },
+    // Versione orizzontale per la card della home e per la pagina Servizi su mobile
+    mediaWide: { type: "image", src: "/images/siti-web-wide.webp", alt: "Siti web realizzati da Future Frames su computer e smartphone", overlay: false },
     listTitle: "Cosa include",
     list: [
       { name: "Siti web professionali", text: "realizzazione di siti vetrina, portfolio ed e-commerce." },

@@ -280,7 +280,7 @@ export default function Intro() {
                   <div key={s.id}>
                     <Link href={`/servizi#${s.id}`} className="block h-full">
                       <article className="group relative h-52 sm:h-56 overflow-hidden rounded-2xl border border-white/5 bg-zinc-900/70 shadow-[0_20px_55px_rgba(0,0,0,0.75)] transition duration-300 hover:border-violet-500/30 hover:shadow-[0_20px_55px_rgba(89,28,135,0.3)]">
-                        <img src={s.media.src} alt={s.label}
+                        <img src={(s.mediaWide || s.media).src} alt={s.label}
                           className="absolute inset-0 h-full w-full object-cover opacity-55 transition duration-500 group-hover:scale-[1.05] group-hover:opacity-75" loading="lazy" />
                         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
                         <div className="absolute top-3 right-3 flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-black/40 opacity-0 backdrop-blur-sm transition duration-300 group-hover:opacity-100">
@@ -304,7 +304,7 @@ export default function Intro() {
                     <Link key={s.id} href={`/servizi#${s.id}`}
                       className="flex-shrink-0 w-[80vw] snap-center block">
                       <article className="group relative h-64 overflow-hidden rounded-2xl border border-white/5 bg-zinc-900/70 shadow-[0_20px_55px_rgba(0,0,0,0.75)]">
-                        <img src={s.media.src} alt={s.label}
+                        <img src={(s.mediaWide || s.media).src} alt={s.label}
                           className="absolute inset-0 h-full w-full object-cover opacity-55" loading="lazy" />
                         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
                         <div className="relative flex h-full flex-col justify-end p-5">
