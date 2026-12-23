@@ -1,12 +1,15 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { services } from "@/lib/services";
+gsap.registerPlugin(ScrollTrigger);
 
 // ─── SOTTOTITOLO HERO: servizio a 360° ─────────────────────────
 function Hero360({ className = "" }) {
   return (
-    <p className={`border-l-2 border-violet-500/60 pl-4 font-antonio text-xl md:text-2xl leading-snug text-zinc-100 max-w-xl ${className}`}>
+    <p className={`border-l-2 border-violet-500/60 pl-4 font-antonio text-xl md:text-2xl xl:text-[clamp(1.35rem,1.4vw,1.7rem)] leading-snug text-zinc-100 max-w-xl xl:max-w-2xl ${className}`}>
       Da foto e video fino a <span className="text-violet-300">siti web e campagne</span>: ti seguiamo{" "}
       <span className="text-violet-300">a 360°</span> nella costruzione della tua presenza visiva, anche online.
     </p>
@@ -43,7 +46,7 @@ function CtaPreventivo() {
 }
 
 // ─── VOCE DI ACCORDION ─────────────────────────────────────────
-function AccordionItem({ id, index, title, open, onToggle, onPreview, children }) {
+function AccordionItem({ id, index, title, open, onToggle, onPreview, children, titleClass = "text-lg md:text-xl" }) {
   return (
     <li id={id} className="scroll-mt-28 border-b border-white/10">
       <button
@@ -58,7 +61,7 @@ function AccordionItem({ id, index, title, open, onToggle, onPreview, children }
         {index && (
           <span className="font-montserrat text-[0.55rem] tracking-[0.3em] text-zinc-600 w-5">{index}</span>
         )}
-        <span className={`flex-1 font-antonio text-lg md:text-xl tracking-[0.06em] transition ${open ? "text-violet-300" : "text-zinc-100 group-hover:text-violet-200"}`}>
+        <span className={`flex-1 font-antonio ${titleClass} tracking-[0.06em] transition ${open ? "text-violet-300" : "text-zinc-100 group-hover:text-violet-200"}`}>
           {title}
         </span>
         <i className={`fa-solid fa-plus text-[0.7rem] text-violet-400/70 transition-transform duration-300 ${open ? "rotate-45" : ""}`} />
@@ -75,8 +78,8 @@ function AccordionItem({ id, index, title, open, onToggle, onPreview, children }
   );
 }
 
-function PanelText({ children }) {
-  return <p className="font-montserrat text-sm leading-relaxed text-zinc-300">{children}</p>;
+function PanelText({ children, className = "text-sm" }) {
+  return <p className={`font-montserrat leading-relaxed text-zinc-300 ${className}`}>{children}</p>;
 }
 
 function PanelMedia({ media }) {
@@ -91,11 +94,11 @@ function PanelMedia({ media }) {
   );
 }
 
-function PlainList({ list }) {
+function PlainList({ list, className = "text-sm" }) {
   return (
     <ul className="space-y-2.5">
       {list.map((item) => (
-        <li key={item.name} className="flex gap-3 font-montserrat text-sm leading-relaxed text-zinc-300">
+        <li key={item.name} className={`flex gap-3 font-montserrat leading-relaxed text-zinc-300 ${className}`}>
           <i className="fa-solid fa-check mt-1 text-[0.65rem] text-violet-400" />
           <span>
             <span className="text-zinc-100 font-medium">{item.name}</span>
@@ -127,8 +130,8 @@ function Highlight({ highlight }) {
   );
 }
 
-// ─── SEZIONE SERVIZIO: titolo, immagine, accordion ─────────────
-function ServiceSection({ service, openId, setOpenId }) {
+// ─── SEZIONE SERVIZIO MOBILE/TABLET: titolo, immagine, accordion ─────────────
+function MobileServiceSection({ service, openId, setOpenId }) {
   const [preview, setPreview] = useState(null);
   const sectors = service.sectors || [];
   const activeId = sectors.some((s) => s.id === openId) ? openId : preview;
@@ -140,24 +143,24 @@ function ServiceSection({ service, openId, setOpenId }) {
   const listId = `${service.id}-elenco`;
 
   return (
-    <section id={service.id} aria-labelledby={`${service.id}-title`}
-      className="scroll-mt-20 px-5 md:px-8 lg:px-16 py-14 lg:py-24 max-w-7xl mx-auto">
-      <div className="grid gap-8 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-6 items-start">
+    <section id={`${service.id}-m`} aria-labelledby={`${service.id}-m-title`}
+      className="scroll-mt-20 px-5 md:px-8 py-14 max-w-3xl mx-auto">
+      <div className="grid gap-8 items-start">
 
         {/* Titolo */}
-        <header className="space-y-3 lg:col-start-1 lg:row-start-1">
+        <header className="space-y-3">
           <div className="flex items-center gap-3">
             <span className="font-montserrat text-[0.55rem] uppercase tracking-[0.5em] text-zinc-600">{service.index}</span>
             <div className="h-px w-8 bg-gradient-to-r from-transparent via-violet-500/40 to-transparent" />
             <i className={`${service.icon} text-violet-400/70 text-xs`} />
           </div>
-          <h2 id={`${service.id}-title`} className="font-antonio text-5xl md:text-6xl text-white leading-none">{service.label}</h2>
+          <h2 id={`${service.id}-m-title`} className="font-antonio text-5xl md:text-6xl text-white leading-none">{service.label}</h2>
           <p className="font-antonio text-2xl md:text-3xl text-violet-300 leading-tight">{service.subtitle}</p>
         </header>
 
         {/* Immagine */}
-        <div className="lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-28">
-          <div className="relative w-full overflow-hidden rounded-3xl border border-white/8 shadow-[0_40px_120px_rgba(0,0,0,0.9)] h-[240px] md:h-[380px] lg:h-[70vh] lg:max-h-[620px]">
+        <div>
+          <div className="relative w-full overflow-hidden rounded-3xl border border-white/8 shadow-[0_40px_120px_rgba(0,0,0,0.9)] h-[240px] md:h-[400px]">
             <div className="pointer-events-none absolute inset-0 z-10 rounded-3xl"
               style={{ background: "radial-gradient(ellipse at 60% 40%, rgba(139,92,246,0.12) 0%, transparent 70%)" }} />
             <ServiceMedia media={media} label={mediaLabel} />
@@ -165,15 +168,15 @@ function ServiceSection({ service, openId, setOpenId }) {
         </div>
 
         {/* Accordion */}
-        <div className="lg:col-start-1 lg:row-start-2 space-y-6">
+        <div className="space-y-6">
           <div onMouseLeave={() => setPreview(null)}>
             <ul className="border-t border-white/10">
-              <AccordionItem id={introId} title="Il servizio" open={openId === introId}
+              <AccordionItem id={`${introId}-m`} title="Il servizio" open={openId === introId}
                 onToggle={() => toggle(introId)} onPreview={() => setPreview(null)}>
                 <PanelText>{service.intro}</PanelText>
               </AccordionItem>
               {service.list && (
-                <AccordionItem id={listId} title={service.listTitle} open={openId === listId}
+                <AccordionItem id={`${listId}-m`} title={service.listTitle} open={openId === listId}
                   onToggle={() => toggle(listId)} onPreview={() => setPreview(null)}>
                   <PlainList list={service.list} />
                 </AccordionItem>
@@ -185,7 +188,7 @@ function ServiceSection({ service, openId, setOpenId }) {
                 <GroupLabel>Settori</GroupLabel>
                 <ul className="border-t border-white/10">
                   {sectors.map((sec, i) => (
-                    <AccordionItem key={sec.id} id={sec.id} index={String(i + 1).padStart(2, "0")}
+                    <AccordionItem key={sec.id} id={`${sec.id}-m`} index={String(i + 1).padStart(2, "0")}
                       title={sec.name} open={openId === sec.id}
                       onToggle={() => toggle(sec.id)} onPreview={() => setPreview(sec.id)}>
                       <PanelText>{sec.text}</PanelText>
@@ -205,6 +208,119 @@ function ServiceSection({ service, openId, setOpenId }) {
   );
 }
 
+// ─── SERVIZI DESKTOP: scorrimento animato con immagine fissa ───
+const fs = {
+  title: { fontSize: "clamp(3rem, 4.4vw, 5.75rem)" },
+  subtitle: { fontSize: "clamp(1.4rem, 1.9vw, 2.4rem)" },
+  body: "text-[clamp(1rem,1.1vw,1.3rem)]",
+  sector: "text-[clamp(1.15rem,1.45vw,1.75rem)]",
+  label: "text-[clamp(0.6rem,0.65vw,0.75rem)]",
+};
+
+function DesktopServices({ openId, setOpenId }) {
+  const [active, setActive] = useState(0);
+  const [preview, setPreview] = useState(null);
+  const blockRefs = useRef([]);
+
+  useEffect(() => {
+    const triggers = blockRefs.current.map((el, i) =>
+      el
+        ? ScrollTrigger.create({
+            trigger: el,
+            start: "top center",
+            end: "bottom center",
+            onToggle: (self) => { if (self.isActive) setActive(i); },
+          })
+        : null
+    );
+    return () => triggers.forEach((t) => t && t.kill());
+  }, []);
+
+  const current = services[active];
+  const sector = current.sectors?.find((sec) => sec.id === (preview || openId));
+  const overlay = sector?.media;
+  const toggle = (id) => setOpenId(openId === id ? null : id);
+
+  return (
+    <div className="hidden lg:grid grid-cols-2 relative">
+      {/* Testi */}
+      <div className="pl-12 xl:pl-20 2xl:pl-28 pr-6 xl:pr-10">
+        {services.map((s, i) => {
+          const isActive = i === active;
+          return (
+            <div
+              key={s.id}
+              id={s.id}
+              ref={(el) => (blockRefs.current[i] = el)}
+              className={`min-h-screen flex flex-col justify-center gap-6 py-24 transition-all duration-700 ease-out ${isActive ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8 pointer-events-none"}`}
+            >
+              <div className="flex items-center gap-3">
+                <span className={`font-montserrat ${fs.label} uppercase tracking-[0.5em] text-zinc-500`}>{s.index}</span>
+                <div className="h-px w-10 bg-gradient-to-r from-transparent via-violet-500/50 to-transparent" />
+                <i className={`${s.icon} text-violet-400/70 text-sm`} />
+              </div>
+              <div>
+                <h2 className="font-antonio text-white leading-[0.95]" style={fs.title}>{s.label}</h2>
+                <p className="mt-3 font-antonio text-violet-300 leading-tight" style={fs.subtitle}>{s.subtitle}</p>
+              </div>
+              <div className="h-px w-40 bg-gradient-to-r from-transparent via-violet-500/40 to-transparent" />
+              <p className={`font-montserrat ${fs.body} leading-relaxed text-zinc-200 max-w-[42rem] 2xl:max-w-[48rem]`}>{s.intro}</p>
+
+              {s.sectors && (
+                <div className="max-w-[42rem] 2xl:max-w-[48rem]" onMouseLeave={() => setPreview(null)}>
+                  <p className={`font-montserrat ${fs.label} uppercase tracking-[0.4em] text-violet-400/80 mb-2`}>Settori</p>
+                  <ul className="border-t border-white/10">
+                    {s.sectors.map((sec, j) => (
+                      <AccordionItem key={sec.id} id={sec.id} index={String(j + 1).padStart(2, "0")}
+                        title={sec.name} titleClass={fs.sector} open={openId === sec.id}
+                        onToggle={() => toggle(sec.id)} onPreview={() => setPreview(sec.id)}>
+                        <PanelText className={fs.body}>{sec.text}</PanelText>
+                      </AccordionItem>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {s.list && (
+                <div className="max-w-[42rem] 2xl:max-w-[48rem]">
+                  <p className={`font-montserrat ${fs.label} uppercase tracking-[0.4em] text-violet-400/80 mb-3`}>{s.listTitle}</p>
+                  <PlainList list={s.list} className={fs.body} />
+                </div>
+              )}
+              {s.highlight && <Highlight highlight={s.highlight} />}
+              <CtaPreventivo />
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Immagine fissa */}
+      <div className="relative">
+        <div className="sticky top-0 h-screen flex items-center pr-12 xl:pr-20 2xl:pr-28 pl-6 xl:pl-10">
+          <div className="relative w-full overflow-hidden rounded-3xl border border-white/8 shadow-[0_40px_120px_rgba(0,0,0,0.9)]"
+            style={{ height: "min(78vh, 780px)" }}>
+            {services.map((s, i) => (
+              <div key={s.id}
+                className={`absolute inset-0 transition-all duration-700 ease-out ${i === active && !overlay ? "opacity-100 scale-100" : "opacity-0 scale-[1.04]"}`}>
+                <img src={s.media.src} alt={s.media.alt} className="h-full w-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                <div className="absolute top-5 left-5">
+                  <span className="font-montserrat text-[0.6rem] uppercase tracking-[0.4em] text-zinc-300 border border-zinc-700/60 bg-black/40 backdrop-blur-sm px-3 py-1.5 rounded-full">
+                    {s.label}
+                  </span>
+                </div>
+              </div>
+            ))}
+            {overlay && <ServiceMedia media={overlay} label={sector.name} />}
+            <div className="pointer-events-none absolute inset-0 rounded-3xl"
+              style={{ background: "radial-gradient(ellipse at 60% 40%, rgba(139,92,246,0.12) 0%, transparent 70%)" }} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function ServiceSections() {
   const [openId, setOpenId] = useState(null);
 
@@ -215,8 +331,10 @@ function ServiceSections() {
       if (!id) return;
       const isSector = services.some((s) => s.sectors?.some((sec) => sec.id === id));
       if (isSector) setOpenId(id);
+      const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
       setTimeout(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: isSector ? "center" : "start" });
+        const el = document.getElementById(isDesktop ? id : `${id}-m`) || document.getElementById(id);
+        el?.scrollIntoView({ behavior: "smooth", block: isSector ? "center" : "start" });
       }, 300);
     };
     openFromHash();
@@ -225,11 +343,14 @@ function ServiceSections() {
   }, []);
 
   return (
-    <div className="divide-y divide-white/5">
-      {services.map((s) => (
-        <ServiceSection key={s.id} service={s} openId={openId} setOpenId={setOpenId} />
-      ))}
-    </div>
+    <>
+      <DesktopServices openId={openId} setOpenId={setOpenId} />
+      <div className="lg:hidden divide-y divide-white/5">
+        {services.map((s) => (
+          <MobileServiceSection key={s.id} service={s} openId={openId} setOpenId={setOpenId} />
+        ))}
+      </div>
+    </>
   );
 }
 
@@ -359,8 +480,8 @@ export default function Servizi() {
               <span className="block font-antonio text-6xl text-violet-300">e Affidabilità.</span>
             </h1>
             <Hero360 className="mb-6" />
-            <div className="mb-8 max-w-md">
-              <p className="font-montserrat text-sm leading-relaxed text-zinc-200">
+            <div className="mb-8 max-w-lg">
+              <p className="font-montserrat text-[clamp(0.9rem,1vw,1.15rem)] leading-relaxed text-zinc-200">
                 Sviluppiamo progetti visivi seguendo tutte le fasi operative, dalla progettazione alla consegna finale.
                 Un unico processo strutturato ci permette di mantenere coerenza, controllo e qualità su ogni contenuto realizzato.
               </p>
@@ -402,8 +523,8 @@ export default function Servizi() {
               <span className="block font-antonio text-5xl xl:text-6xl text-violet-300">e Affidabilità.</span>
             </h1>
             <Hero360 className="mb-6" />
-            <div className="mb-8 max-w-sm">
-              <p className="font-montserrat text-sm leading-relaxed text-zinc-200">
+            <div className="mb-8 max-w-lg">
+              <p className="font-montserrat text-[clamp(0.9rem,1vw,1.15rem)] leading-relaxed text-zinc-200">
                 Sviluppiamo progetti visivi seguendo tutte le fasi operative, dalla progettazione alla consegna finale.
                 Un unico processo strutturato ci permette di mantenere coerenza, controllo e qualità su ogni contenuto realizzato.
               </p>
