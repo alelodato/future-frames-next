@@ -119,7 +119,7 @@ function GroupLabel({ children }) {
 function Highlight({ highlight }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <i className="fa-solid fa-shield-check text-violet-300 text-sm" />
+      <i className="fa-solid fa-shield-halved text-violet-300 text-sm" />
       <span className="font-antonio text-base tracking-[0.06em] text-white mr-1">{highlight.title}</span>
       {highlight.items.map((it) => (
         <span key={it} className="rounded-full border border-violet-400/30 px-3 py-1 font-montserrat text-[0.6rem] uppercase tracking-[0.12em] text-violet-200">
