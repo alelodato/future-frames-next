@@ -116,16 +116,21 @@ function GroupLabel({ children }) {
   );
 }
 
-function Highlight({ highlight }) {
+function Highlight({ highlight, className = "text-sm" }) {
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <i className="fa-solid fa-shield-halved text-violet-300 text-sm" />
-      <span className="font-antonio text-base tracking-[0.06em] text-white mr-1">{highlight.title}</span>
-      {highlight.items.map((it) => (
-        <span key={it} className="rounded-full border border-violet-400/30 px-3 py-1 font-montserrat text-[0.6rem] uppercase tracking-[0.12em] text-violet-200">
-          {it}
-        </span>
-      ))}
+    <div>
+      <div className="flex items-center gap-2.5 mb-3">
+        <i className="fa-solid fa-shield-halved text-violet-300" />
+        <p className="font-antonio text-xl tracking-[0.06em] text-white">{highlight.title}</p>
+      </div>
+      <ul className="space-y-2">
+        {highlight.items.map((it) => (
+          <li key={it} className={`flex gap-3 font-montserrat leading-relaxed text-zinc-200 ${className}`}>
+            <i className="fa-solid fa-check mt-1 text-[0.65rem] text-violet-400" />
+            <span>{it}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -287,7 +292,7 @@ function DesktopServices({ openId, setOpenId }) {
                   <PlainList list={s.list} className={fs.body} />
                 </div>
               )}
-              {s.highlight && <Highlight highlight={s.highlight} />}
+              {s.highlight && <Highlight highlight={s.highlight} className={fs.body} />}
               <CtaPreventivo />
             </div>
           );
