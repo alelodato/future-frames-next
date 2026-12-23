@@ -3,6 +3,16 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { services } from "@/lib/services";
 
+// ─── SOTTOTITOLO HERO: servizio a 360° ─────────────────────────
+function Hero360({ className = "" }) {
+  return (
+    <p className={`border-l-2 border-violet-500/60 pl-4 font-antonio text-xl md:text-2xl leading-snug text-zinc-100 max-w-xl ${className}`}>
+      Da foto e video fino a <span className="text-violet-300">siti web e campagne</span>: ti seguiamo{" "}
+      <span className="text-violet-300">a 360°</span> nella costruzione della tua presenza visiva, anche online.
+    </p>
+  );
+}
+
 // ─── MEDIA (immagine o video) con dissolvenza al cambio ─────────
 function ServiceMedia({ media, label }) {
   return (
@@ -224,7 +234,7 @@ export default function Servizi() {
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px w-6 bg-violet-500 flex-shrink-0" />
               <p className="font-montserrat text-[0.6rem] uppercase tracking-[0.4em] text-violet-400">
-                Agenzia creativa a Roma
+                Servizi e settori
               </p>
             </div>
             <h1 className="leading-[1.1] mb-6">
@@ -232,6 +242,7 @@ export default function Servizi() {
               <span className="block font-antonio text-[2.3rem] text-zinc-400 italic ml-3">Qualità Professionale</span>
               <span className="block font-antonio text-[3rem] text-violet-300">e Affidabilità.</span>
             </h1>
+            <Hero360 className="mb-6" />
             <p className="font-montserrat text-[0.8rem] leading-relaxed text-zinc-200 max-w-[90%]">
               Sviluppiamo progetti visivi seguendo tutte le fasi operative, dalla progettazione alla consegna finale.
               Un unico processo strutturato ci permette di mantenere coerenza, controllo e qualità su ogni contenuto realizzato.
@@ -266,7 +277,7 @@ export default function Servizi() {
             <div className="flex items-center gap-3 mb-5">
               <div className="h-px w-6 bg-violet-500 flex-shrink-0" />
               <p className="font-montserrat text-[0.6rem] uppercase tracking-[0.4em] text-violet-400">
-                Agenzia creativa a Roma
+                Servizi e settori
               </p>
             </div>
             <h1 className="leading-[1.05]">
@@ -274,6 +285,7 @@ export default function Servizi() {
               <span className="block font-antonio text-[2.6rem] text-zinc-400 italic ml-4">Qualità Professionale</span>
               <span className="block font-antonio text-[3.2rem] text-violet-300">e Affidabilità.</span>
             </h1>
+            <Hero360 className="mt-5" />
           </div>
 
           <div className="flex gap-3 w-full" style={{ height: "200px" }}>
@@ -321,7 +333,7 @@ export default function Servizi() {
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px w-8 bg-violet-500 flex-shrink-0" />
               <p className="font-montserrat text-[0.55rem] uppercase tracking-[0.45em] text-violet-400">
-                Agenzia creativa a Roma
+                Servizi e settori
               </p>
             </div>
             <h1 className="leading-none mb-6">
@@ -329,6 +341,7 @@ export default function Servizi() {
               <span className="block font-antonio text-5xl text-zinc-400 font-light italic ml-6">Qualità Professionale</span>
               <span className="block font-antonio text-6xl text-violet-300">e Affidabilità.</span>
             </h1>
+            <Hero360 className="mb-6" />
             <div className="mb-8 max-w-md">
               <p className="font-montserrat text-sm leading-relaxed text-zinc-200">
                 Sviluppiamo progetti visivi seguendo tutte le fasi operative, dalla progettazione alla consegna finale.
@@ -363,7 +376,7 @@ export default function Servizi() {
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px w-8 bg-violet-500 flex-shrink-0" />
               <p className="font-montserrat text-[0.55rem] uppercase tracking-[0.45em] text-violet-400">
-                Agenzia creativa a Roma
+                Servizi e settori
               </p>
             </div>
             <h1 className="leading-none mb-6">
@@ -371,6 +384,7 @@ export default function Servizi() {
               <span className="block font-antonio text-4xl xl:text-5xl text-zinc-400 font-light italic ml-6">Qualità Professionale</span>
               <span className="block font-antonio text-5xl xl:text-6xl text-violet-300">e Affidabilità.</span>
             </h1>
+            <Hero360 className="mb-6" />
             <div className="mb-8 max-w-sm">
               <p className="font-montserrat text-sm leading-relaxed text-zinc-200">
                 Sviluppiamo progetti visivi seguendo tutte le fasi operative, dalla progettazione alla consegna finale.
