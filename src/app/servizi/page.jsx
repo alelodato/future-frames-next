@@ -6,6 +6,24 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { services } from "@/lib/services";
 gsap.registerPlugin(ScrollTrigger);
 
+// ─── ICONE SVG (non dipendono da Font Awesome) ─────────────────
+function CheckIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" className="mt-[0.35em] h-[0.85em] w-[0.85em] shrink-0 text-violet-400" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M2.5 8.5l3.5 3.5 7.5-8" />
+    </svg>
+  );
+}
+
+function ShieldIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-violet-300" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z" />
+      <path d="M8.5 12l2.5 2.5 4.5-5" />
+    </svg>
+  );
+}
+
 // ─── SOTTOTITOLO HERO: servizio a 360° ─────────────────────────
 function Hero360({ className = "" }) {
   return (
@@ -99,7 +117,7 @@ function PlainList({ list, className = "text-sm" }) {
     <ul className="space-y-2.5">
       {list.map((item) => (
         <li key={item.name} className={`flex gap-3 font-montserrat leading-relaxed text-zinc-300 ${className}`}>
-          <i className="fa-solid fa-check mt-1 text-[0.65rem] text-violet-400" />
+          <CheckIcon />
           <span>
             <span className="text-zinc-100 font-medium">{item.name}</span>
             {item.text && <>: {item.text}</>}
@@ -120,13 +138,13 @@ function Highlight({ highlight, className = "text-sm" }) {
   return (
     <div>
       <div className="flex items-center gap-2.5 mb-3">
-        <i className="fa-solid fa-shield-halved text-violet-300" />
+        <ShieldIcon />
         <p className="font-antonio text-xl tracking-[0.06em] text-white">{highlight.title}</p>
       </div>
       <ul className="space-y-2">
         {highlight.items.map((it) => (
           <li key={it} className={`flex gap-3 font-montserrat leading-relaxed text-zinc-200 ${className}`}>
-            <i className="fa-solid fa-check mt-1 text-[0.65rem] text-violet-400" />
+            <CheckIcon />
             <span>{it}</span>
           </li>
         ))}
