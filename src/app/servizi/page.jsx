@@ -341,7 +341,7 @@ function DesktopServices({ openId, setOpenId }) {
             {services.map((s, i) => (
               <div key={s.id}
                 className={`absolute inset-0 transition-all duration-700 ease-out ${i === active && !overlay ? "opacity-100 scale-100" : "opacity-0 scale-[1.04]"}`}>
-                <img src={s.media.src} alt={s.media.alt} className="h-full w-full object-cover" />
+                <img src={(s.mediaDesk || s.media).src} alt={s.media.alt} className="h-full w-full object-cover" />
                 {s.media.overlay !== false && <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />}
                 <div className="absolute top-5 left-5">
                   <span className="font-montserrat text-[0.6rem] uppercase tracking-[0.4em] text-zinc-300 border border-zinc-700/60 bg-black/40 backdrop-blur-sm px-3 py-1.5 rounded-full">

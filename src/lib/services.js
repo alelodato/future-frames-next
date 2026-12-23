@@ -159,6 +159,7 @@ export const services = [
     media: { type: "image", src: "/images/siti-web.webp", alt: "Siti web realizzati da Future Frames su computer e smartphone", overlay: false },
     // Versione orizzontale per la card della home e per la pagina Servizi su mobile
     mediaWide: { type: "image", src: "/images/siti-web-wide.webp", alt: "Siti web realizzati da Future Frames su computer e smartphone", overlay: false },
+    mediaDesk: { type: "image", src: "/images/siti-web-desktop.webp", alt: "Siti web realizzati da Future Frames su computer e smartphone", overlay: false },
     listTitle: "Cosa include",
     list: [
       { name: "Siti web professionali", text: "realizzazione di siti vetrina, portfolio ed e-commerce." },
