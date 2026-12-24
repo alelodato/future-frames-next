@@ -162,7 +162,7 @@ export const services = [
     mediaDesk: { type: "image", src: "/images/siti-web-desktop.webp", alt: "Siti web realizzati da Future Frames su computer e smartphone", overlay: false },
     listTitle: "Cosa include",
     list: [
-      { name: "Siti web professionali", text: "siti vetrina e portfolio, progettati su misura per le tue esigenze." },
+      { name: "Siti web professionali", text: "progettati su misura per le tue esigenze." },
       { name: "Campagne Meta Ads", text: "Facebook e Instagram." },
       { name: "Campagne Google Ads", text: null },
       { name: "Lancio dei contenuti", text: "ottimizzazione e lancio dei contenuti foto e video prodotti." },
