@@ -125,7 +125,8 @@ export default function Navbar() {
           <button
             onClick={() => setOpen(!open)}
             className="md:hidden flex h-10 w-10 items-center justify-center rounded-full border border-violet-500/30 bg-violet-900/20 transition hover:bg-violet-900/40 z-10"
-            aria-label="Menu"
+            aria-label={open ? "Chiudi menu" : "Apri menu"}
+            aria-expanded={open}
           >
             <i className={`fa-solid ${open ? "fa-xmark" : "fa-bars"} text-white text-sm transition-all duration-300`} />
           </button>
@@ -143,15 +144,8 @@ export default function Navbar() {
         <div className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 h-96 w-96 rounded-full bg-violet-600/15 blur-3xl" />
         <div className="pointer-events-none absolute bottom-1/4 right-0 h-64 w-64 rounded-full bg-fuchsia-600/10 blur-3xl" />
 
-        <div className="flex items-center justify-between px-6 h-[72px] flex-shrink-0">
-          <Link href="/" onClick={close}>
-            <img src="/images/logo-viola.png" alt="Future Frames" className="h-10 w-auto" />
-          </Link>
-          <button onClick={close} aria-label="Chiudi menu"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-violet-500/30 bg-violet-900/20 transition hover:bg-violet-900/40">
-            <i className="fa-solid fa-xmark text-white text-sm" />
-          </button>
-        </div>
+        {/* Spazio per la barra in alto: logo e pulsante di chiusura restano quelli dell'header */}
+        <div className="h-[112px] flex-shrink-0" aria-hidden="true" />
 
         <div className="flex flex-col justify-center flex-1 px-8 gap-1">
           {LINKS.map((l, i) => (
