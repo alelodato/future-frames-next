@@ -173,7 +173,7 @@ export default function About() {
           <FadeReveal>
             <div className="relative">
               <div className="overflow-hidden rounded-2xl aspect-[3/4]">
-                <img src="/images/gloria.webp" alt="Gloria Margarino"
+                <img src="/images/gloria-chi-siamo.webp" alt="Gloria Margarino"
                   className="w-full h-full object-cover object-top transition duration-700 hover:scale-[1.03]" />
               </div>
               <div className="absolute -bottom-4 -right-4 rounded-xl border border-violet-400/20 bg-[#02010b] px-4 py-3 shadow-[0_8px_30px_rgba(0,0,0,0.8)]">

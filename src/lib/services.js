@@ -12,7 +12,7 @@ export const services = [
     intro:
       "Dal concept alla consegna finale, realizziamo video professionali per aziende, brand ed eventi in un unico flusso.",
     card: "Spot, eventi, hospitality, podcast, videolezioni e montaggio per cinema e TV.",
-    media: { type: "image", src: "/images/spot.webp", alt: "Videomaking" },
+    media: { type: "image", src: "/images/videomaking.webp", alt: "Videocamera su treppiede durante un evento" },
     sectors: [
       {
         id: "spot",
@@ -30,6 +30,7 @@ export const services = [
         id: "hospitality",
         name: "Hospitality",
         text: "Video per hotel, resort e strutture ricettive: ambienti, camere, servizi ed esperienza degli ospiti raccontati per promuovere la struttura.",
+        media: { type: "image", src: "/images/hospitality-sala.webp", alt: "Sala ristorante di un hotel" },
       },
       {
         id: "videolezioni",
@@ -90,18 +91,19 @@ export const services = [
         id: "foto-eventi",
         name: "Eventi",
         text: "Reportage fotografico di eventi aziendali e privati: immagini utili per comunicazione e archivio.",
-        media: { type: "image", src: "/images/servizi3.jpg", alt: "Reportage fotografico di eventi" },
+        media: { type: "image", src: "/images/foto-eventi.webp", alt: "Reportage fotografico di un convegno" },
       },
       {
         id: "foto-hospitality",
         name: "Hospitality",
         text: "Fotografia per hotel, resort e strutture ricettive: camere, spazi comuni e servizi valorizzati per siti, portali di prenotazione e materiali promozionali.",
+        media: { type: "image", src: "/images/hospitality-camera.webp", alt: "Camera d'albergo con vista mare" },
       },
       {
         id: "foto-food",
         name: "Food & Beverage",
         text: "Fotografia food per ristoranti e brand: piatti e prodotti destinati a piattaforme social, menu e campagne.",
-        media: { type: "image", src: "/images/calamaro.webp", alt: "Fotografia food" },
+        media: { type: "image", src: "/images/foto-food.webp", alt: "Fotografia food: spaghetti con tartare e vino rosso" },
       },
       {
         id: "foto-healthcare",
@@ -113,7 +115,7 @@ export const services = [
         id: "ritratto",
         name: "Ritratto & Corporate",
         text: "Ritratti professionali e immagini aziendali per team, profili e materiali istituzionali.",
-        media: { type: "image", src: "/images/ivan.jpeg", alt: "Ritratto corporate" },
+        media: { type: "image", src: "/images/ritratto-corporate.webp", alt: "Ritratto corporate" },
       },
       {
         id: "foto-moda",
@@ -127,7 +129,7 @@ export const services = [
     id: "drone",
     index: "03",
     icon: "fa-solid fa-helicopter",
-    label: "Riprese Drone",
+    label: "Drone",
     subtitle: "Riprese aeree professionali, con pilota certificato, autorizzazioni e licenze.",
     intro:
       "Aggiungiamo un'ulteriore prospettiva ai tuoi progetti con riprese aeree in alta qualità. Operiamo con pilota certificato, regolare registrazione ENAC e assicurazione RC, nel pieno rispetto delle normative vigenti.",
